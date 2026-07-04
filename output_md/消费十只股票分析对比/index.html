@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>十只消费龙头股对比分析</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- 插件：让数值直接显示在图表上 -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <style>
+      body {
+        font-family: "Microsoft YaHei", sans-serif;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 15px;
+        background: #f5f7fa;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1f2937;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+        background: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        border: 1px solid #e5e7eb;
+        padding: 8px;
+        text-align: center;
+        font-size: 14px;
+      }
+      th {
+        background: #2563eb;
+        color: #fff;
+      }
+      tr:nth-child(even) {
+        background: #f9fafb;
+      }
+      .box {
+        background: #fff;
+        padding: 15px;
+        border-radius: 10px;
+        margin: 15px 0;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      canvas {
+        width: 100% !important;
+        height: 340px !important;
+        margin: 0 auto;
+        display: block;
+      }
+
+      .card-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 15px 0;
+      }
+      .card {
+        background: #f8fafc;
+        padding: 12px;
+        border-radius: 8px;
+        border-left: 4px solid #2563eb;
+      }
+      .card h4 {
+        margin: 0 0 6px 0;
+        color: #2563eb;
+        font-size: 15px;
+      }
+      .card p {
+        margin: 4px 0;
+        font-size: 13px;
+        color: #4b5563;
+      }
+      .risk-card-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin: 15px 0;
+      }
+      .risk-card {
+        padding: 12px;
+        border-radius: 8px;
+        background: #f8fafc;
+        border-left: 4px solid #10b981;
+      }
+      .risk-card h4 {
+        margin: 0 0 6px 0;
+        color: #10b981;
+        font-size: 15px;
+      }
+      .strategy-card-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin: 15px 0;
+      }
+      .strategy-card {
+        padding: 10px;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      }
+      .strategy-card h4 {
+        margin: 0 0 4px 0;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>十只消费龙头股全方位对比分析</h1>
+    <p>
+      覆盖：牧原股份、隆平高科、中宠股份、珀莱雅、东鹏饮料、泸州老窖、五粮液、贵州茅台、伊利股份、海天味业
+    </p>
+
+    <div class="box">
+      <h2>一、行业分布</h2>
+      <canvas id="pieIndustry"></canvas>
+    </div>
+
+    <div class="box">
+      <h2>二、十只股票核心指标总览</h2>
+      <table>
+        <tr>
+          <th>股票</th>
+          <th>行业</th>
+          <th>毛利率</th>
+          <th>净利率</th>
+          <th>ROE</th>
+          <th>PE(TTM)</th>
+          <th>负债率</th>
+          <th>现金流(亿)</th>
+        </tr>
+        <tr>
+          <td>贵州茅台</td>
+          <td>高端白酒</td>
+          <td>91.2%</td>
+          <td>50.5%</td>
+          <td>34.0%</td>
+          <td>20.8</td>
+          <td>16%</td>
+          <td>615</td>
+        </tr>
+        <tr>
+          <td>五粮液</td>
+          <td>高端白酒</td>
+          <td>77.0%</td>
+          <td>38.0%</td>
+          <td>25.0%</td>
+          <td>28.4</td>
+          <td>20%</td>
+          <td>417</td>
+        </tr>
+        <tr>
+          <td>泸州老窖</td>
+          <td>高端白酒</td>
+          <td>85.0%</td>
+          <td>35.0%</td>
+          <td>28.0%</td>
+          <td>14.8</td>
+          <td>22%</td>
+          <td>120</td>
+        </tr>
+        <tr>
+          <td>伊利股份</td>
+          <td>乳制品</td>
+          <td>33.0%</td>
+          <td>8.0%</td>
+          <td>20.0%</td>
+          <td>14.4</td>
+          <td>62%</td>
+          <td>183</td>
+        </tr>
+        <tr>
+          <td>海天味业</td>
+          <td>调味品</td>
+          <td>40.5%</td>
+          <td>24.5%</td>
+          <td>22.0%</td>
+          <td>30.7</td>
+          <td>15%</td>
+          <td>77</td>
+        </tr>
+        <tr>
+          <td>东鹏饮料</td>
+          <td>软饮料</td>
+          <td>45.0%</td>
+          <td>20.0%</td>
+          <td>35.0%</td>
+          <td>24.5</td>
+          <td>35%</td>
+          <td>45</td>
+        </tr>
+        <tr>
+          <td>珀莱雅</td>
+          <td>美容护理</td>
+          <td>70.0%</td>
+          <td>18.0%</td>
+          <td>26.0%</td>
+          <td>16.6</td>
+          <td>28%</td>
+          <td>32</td>
+        </tr>
+        <tr>
+          <td>中宠股份</td>
+          <td>宠物食品</td>
+          <td>32.0%</td>
+          <td>5.0%</td>
+          <td>12.0%</td>
+          <td>35.0</td>
+          <td>48%</td>
+          <td>8</td>
+        </tr>
+        <tr>
+          <td>牧原股份</td>
+          <td>生猪养殖</td>
+          <td>12.0%</td>
+          <td>4.5%</td>
+          <td>13.0%</td>
+          <td>26.4</td>
+          <td>64%</td>
+          <td>301</td>
+        </tr>
+        <tr>
+          <td>隆平高科</td>
+          <td>种业</td>
+          <td>28.0%</td>
+          <td>-15.0%</td>
+          <td>-8.0%</td>
+          <td>亏损</td>
+          <td>75%</td>
+          <td>-12</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2>三、盈利能力对比</h2>
+      <canvas id="barProfit"></canvas>
+    </div>
+
+    <div class="box">
+      <h2>四、估值水平对比</h2>
+      <canvas id="barPE"></canvas>
+    </div>
+
+    <div class="box">
+      <h2>五、商业模式分层</h2>
+      <div class="card-row">
+        <div class="card">
+          <h4>顶级护城河</h4>
+          <p>茅台、五粮液、老窖、珀莱雅</p>
+          <p>高毛利、低负债、品牌壁垒强</p>
+        </div>
+        <div class="card">
+          <h4>刚需稳健型</h4>
+          <p>伊利、海天、东鹏</p>
+          <p>低毛利高周转，渠道垄断</p>
+        </div>
+        <div class="card">
+          <h4>周期弱壁垒</h4>
+          <p>牧原、隆平、中宠</p>
+          <p>盈利波动大，确定性弱</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>六、财务质量与风险排序</h2>
+      <div class="risk-card-row">
+        <div class="risk-card">
+          <h4>一档：财务稳健</h4>
+          <p>茅台 > 五粮液 > 老窖</p>
+          <p>低负债、高ROE、现金流顶级</p>
+        </div>
+        <div class="risk-card">
+          <h4>二档：稳健可配</h4>
+          <p>海天、伊利、珀莱雅、东鹏</p>
+          <p>估值低位，基本面安全</p>
+        </div>
+        <div class="risk-card">
+          <h4>三档：周期波段</h4>
+          <p>牧原、中宠</p>
+          <p>周期获利，不适合长期</p>
+        </div>
+        <div class="risk-card">
+          <h4>四档：高风险规避</h4>
+          <p>隆平高科</p>
+          <p>亏损、高负债、现金流为负</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>七、配置策略</h2>
+      <div class="strategy-card-row">
+        <div class="strategy-card">
+          <h4>✅ 底仓压舱石</h4>
+          <p>茅台、五粮液</p>
+          <p>长期持有</p>
+        </div>
+        <div class="strategy-card">
+          <h4>🚀 成长进攻</h4>
+          <p>东鹏、珀莱雅</p>
+          <p>高增速+低估值</p>
+        </div>
+        <div class="strategy-card">
+          <h4>🔄 价值反转</h4>
+          <p>伊利、海天</p>
+          <p>历史低位</p>
+        </div>
+        <div class="strategy-card">
+          <h4>⚠️ 谨慎规避</h4>
+          <p>牧原、隆平、中宠</p>
+          <p>周期波动大</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // 注册插件（必须）
+      Chart.register(ChartDataLabels);
+
+      // 一、行业饼图：数值永久显示
+      new Chart(document.getElementById("pieIndustry"), {
+        type: "pie",
+        data: {
+          labels: [
+            "白酒(3)",
+            "乳制品(1)",
+            "调味品(1)",
+            "软饮料(1)",
+            "宠物食品(1)",
+            "美容护理(1)",
+            "农牧渔(2)",
+          ],
+          datasets: [
+            {
+              data: [3, 1, 1, 1, 1, 1, 2],
+              backgroundColor: [
+                "#ef4444",
+                "#3b82f6",
+                "#10b981",
+                "#f59e0b",
+                "#8b5cf6",
+                "#ec4899",
+                "#6b7280",
+              ],
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            datalabels: {
+              color: "#fff",
+              font: { size: 14, weight: "bold" },
+              formatter: function (val) {
+                return val;
+              },
+            },
+          },
+        },
+      });
+
+      // 三、盈利柱状图：数值永久显示
+      new Chart(document.getElementById("barProfit"), {
+        type: "bar",
+        data: {
+          labels: [
+            "茅台",
+            "五粮液",
+            "老窖",
+            "伊利",
+            "海天",
+            "东鹏",
+            "珀莱雅",
+            "中宠",
+            "牧原",
+            "隆平",
+          ],
+          datasets: [
+            {
+              label: "毛利率(%)",
+              data: [91.2, 77, 85, 33, 40.5, 45, 70, 32, 12, 28],
+              backgroundColor: "#3b82f6",
+            },
+            {
+              label: "净利率(%)",
+              data: [50.5, 38, 35, 8, 24.5, 20, 18, 5, 4.5, -15],
+              backgroundColor: "#f59e0b",
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            datalabels: {
+              color: "#fff",
+              font: { size: 11, weight: "bold" },
+              formatter: function (val) {
+                return val;
+              },
+            },
+          },
+        },
+      });
+
+      // 四、PE估值图：数值永久显示
+      new Chart(document.getElementById("barPE"), {
+        type: "bar",
+        data: {
+          labels: [
+            "茅台",
+            "五粮液",
+            "老窖",
+            "伊利",
+            "海天",
+            "东鹏",
+            "珀莱雅",
+            "中宠",
+            "牧原",
+          ],
+          datasets: [
+            {
+              label: "PE(TTM)",
+              data: [20.8, 28.4, 14.8, 14.4, 30.7, 24.5, 16.6, 35, 26.4],
+              backgroundColor: "#10b981",
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            datalabels: {
+              color: "#fff",
+              font: { size: 12, weight: "bold" },
+              formatter: function (val) {
+                return val;
+              },
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>
