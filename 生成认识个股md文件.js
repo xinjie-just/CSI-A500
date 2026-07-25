@@ -4,10 +4,10 @@ const XLSX = require("xlsx");
 
 // ====================== 配置项 ======================
 const CONFIG = {
-  startRow: 488,
-  endRow: 488,
+  startRow: 501,
+  endRow: 501,
   excelPath: "中证A500成分股行业分类_排序后.xlsx",
-  outputDir: "./output_md/公用事业",
+  outputDir: "./output_md/通信服务",
 };
 
 // 初始化输出目录
@@ -39,7 +39,7 @@ function generateMd(stock) {
   return `# 【中证 \`A500\` 成分股解析】认识 ${formatValue(stock.证券简称)}
 
 > - <small>中证行业分类等基础数据来源：[中证指数](https://www.csindex.com.cn/)。</small>
-> - <small>其他信息来源是已公开披露的财报等，数据截止 2026-06-26。</small>
+> - <small>其他信息来源是已公开披露的财报等，数据截止 2026-07-24。</small>
 > - <small>市场有风险，投资需谨慎。本文仅作个股知识普及，仅供参考，不构成任何投资建议。</small>
 > - <small>本文从基础信息、股东与持仓、估值水平、财务核心、市场表现、行业与竞争力六大维度，梳理 40 余项核心指标，全面解析公司基本面与投资价值。</small>
 
@@ -145,17 +145,61 @@ function generateMd(stock) {
   - 2021年：${formatPercent(stock.负债2021)}
 
 - **经营活动现金流净额**（亿）：
-  - 2025年：${formatValue(stock.现金流2025)}
-  - 2024年：${formatValue(stock.现金流2024)}
-  - 2023年：${formatValue(stock.现金流2023)}
-  - 2022年：${formatValue(stock.现金流2022)}
-  - 2021年：${formatValue(stock.现金流2021)}
+  - 2025年：${formatValue(stock.经营活动现金流净额2025)}
+  - 2024年：${formatValue(stock.经营活动现金流净额2024)}
+  - 2023年：${formatValue(stock.经营活动现金流净额2023)}
+  - 2022年：${formatValue(stock.经营活动现金流净额2022)}
+  - 2021年：${formatValue(stock.经营活动现金流净额2021)}
+
+- **资本开支**（亿）：
+  - 2025年：${formatValue(stock.资本开支2025)}
+  - 2024年：${formatValue(stock.资本开支2024)}
+  - 2023年：${formatValue(stock.资本开支2023)}
+  - 2022年：${formatValue(stock.资本开支2022)}
+  - 2021年：${formatValue(stock.资本开支2021)}
+
+- **自由现金流**（亿）：
+  - 2025年：${formatValue(stock.自由现金流2025)}
+  - 2024年：${formatValue(stock.自由现金流2024)}
+  - 2023年：${formatValue(stock.自由现金流2023)}
+  - 2022年：${formatValue(stock.自由现金流2022)}
+  - 2021年：${formatValue(stock.自由现金流2021)}
+
+- **折旧与摊销**（亿）：
+  - 2025年：${formatValue(stock.折旧与摊销2025)}
+  - 2024年：${formatValue(stock.折旧与摊销2024)}
+  - 2023年：${formatValue(stock.折旧与摊销2023)}
+  - 2022年：${formatValue(stock.折旧与摊销2022)}
+  - 2021年：${formatValue(stock.折旧与摊销2021)}
+
+- **资本开支与折旧摊销比**：
+  - 2025年：${formatPercent(stock.资本开支与折旧摊销比2025)}
+  - 2024年：${formatPercent(stock.资本开支与折旧摊销比2024)}
+  - 2023年：${formatPercent(stock.资本开支与折旧摊销比2023)}
+  - 2022年：${formatPercent(stock.资本开支与折旧摊销比2022)}
+  - 2021年：${formatPercent(stock.资本开支与折旧摊销比2021)}
+
+- **现金储备**（亿）：
+  - 2025年：${formatValue(stock.现金储备2025)}
+  - 2024年：${formatValue(stock.现金储备2024)}
+  - 2023年：${formatValue(stock.现金储备2023)}
+  - 2022年：${formatValue(stock.现金储备2022)}
+  - 2021年：${formatValue(stock.现金储备2021)}
+
+- **有息负债**（亿）：
+  - 2025年：${formatValue(stock.有息负债2025)}
+  - 2024年：${formatValue(stock.有息负债2024)}
+  - 2023年：${formatValue(stock.有息负债2023)}
+  - 2022年：${formatValue(stock.有息负债2022)}
+  - 2021年：${formatValue(stock.有息负债2021)}
+
+- 
 
 ## 五、市场表现：看股价走势与收益水平
 
 - **年化收益率** ：
 
-<small>截止 2026-06-26，若上市不足年限，标注“--”</small>
+<small>截止 2026-07-24，若上市不足年限，标注“--”</small>
 
   - 近1年：${formatPercent(stock.年化近1年)}
   - 近3年：${formatPercent(stock.年化近3年)}
@@ -247,17 +291,53 @@ async function run() {
         负债2023: r.BC,
         负债2022: r.BD,
         负债2021: r.BE,
-        // 现金流 5年
-        现金流2025: r.BF,
-        现金流2024: r.BG,
-        现金流2023: r.BH,
-        现金流2022: r.BI,
-        现金流2021: r.BJ,
+        // 经营活动现金流净额（亿） 5年
+        经营活动现金流净额2025: r.BF,
+        经营活动现金流净额2024: r.BG,
+        经营活动现金流净额2023: r.BH,
+        经营活动现金流净额2022: r.BI,
+        经营活动现金流净额2021: r.BJ,
+        // 资本开支（亿）（购建固定资产、无形资产和其他长期资产所支付的现金）
+        资本开支2025: r.BK,
+        资本开支2024: r.BL,
+        资本开支2023: r.BM,
+        资本开支2022: r.BN,
+        资本开支2021: r.BO,
+        // 自由现金流（亿）
+        自由现金流2025: r.BP,
+        自由现金流2024: r.BQ,
+        自由现金流2023: r.BR,
+        自由现金流2022: r.BS,
+        自由现金流2021: r.BT,
+        // 折旧与摊销（亿）（固定资产折旧、油气资产折耗、生产性生物资产折旧+无形资产摊销+长期待摊费用摊销） 5年
+        折旧与摊销2025: r.BU,
+        折旧与摊销2024: r.BV,
+        折旧与摊销2023: r.BW,
+        折旧与摊销2022: r.BX,
+        折旧与摊销2021: r.BY,
+        // 资本开支与折旧摊销比 5年
+        资本开支与折旧摊销比2025: r.BZ,
+        资本开支与折旧摊销比2024: r.CA,
+        资本开支与折旧摊销比2023: r.CB,
+        资本开支与折旧摊销比2022: r.CC,
+        资本开支与折旧摊销比2021: r.CD,
+        // 现金储备（亿） 5年
+        现金储备2025: r.CE,
+        现金储备2024: r.CF,
+        现金储备2023: r.CG,
+        现金储备2022: r.CH,
+        现金储备2021: r.CI,
+        // 有息负债（亿）（短期借款+一年内到期的非流动负债+长期借款+其他有息负债） 5年
+        有息负债2025: r.CJ,
+        有息负债2024: r.CK,
+        有息负债2023: r.CL,
+        有息负债2022: r.CM,
+        有息负债2021: r.CN,
         // 年化收益率
-        年化近1年: r.BP,
-        年化近3年: r.BQ,
-        年化近5年: r.BR,
-        年化近10年: r.BS,
+        年化近1年: r.CT,
+        年化近3年: r.CU,
+        年化近5年: r.CV,
+        年化近10年: r.CW,
       };
 
       if (!stock.证券简称) continue;
