@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中证A500传媒板块投研分析报告</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #f5f6fa; color: #333; line-height: 1.8; }
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+h1 { font-size: 28px; text-align: center; color: #1a1a2e; margin: 20px 0 8px; }
+.subtitle { text-align: center; color: #666; font-size: 14px; margin-bottom: 30px; }
+h2 { font-size: 22px; color: #1a1a2e; margin: 40px 0 16px; padding-left: 12px; border-left: 4px solid #e74c3c; }
+h3 { font-size: 18px; color: #2c3e50; margin: 24px 0 12px; }
+h4 { font-size: 16px; color: #34495e; margin: 16px 0 8px; }
+p { margin: 8px 0; text-align: justify; }
+.section { background: #fff; border-radius: 8px; padding: 28px; margin: 20px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.tldr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+.tldr-card { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; border-radius: 10px; padding: 20px; }
+.tldr-card.green { background: linear-gradient(135deg, #11998e, #38ef7d); }
+.tldr-card.orange { background: linear-gradient(135deg, #f12711, #f5af19); }
+.tldr-card.blue { background: linear-gradient(135deg, #2193b0, #6dd5ed); }
+.tldr-card h4 { color: #fff; margin-bottom: 8px; font-size: 15px; }
+.tldr-card p { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.95); }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+th { background: #1a1a2e; color: #fff; padding: 10px 8px; text-align: center; font-weight: 600; }
+td { padding: 8px; text-align: center; border-bottom: 1px solid #e0e0e0; }
+tr:nth-child(even) { background: #f8f9fa; }
+tr:hover { background: #fff3cd; }
+.pos { color: #e74c3c; font-weight: 600; }
+.neg { color: #27ae60; font-weight: 600; }
+.chart-box { width: 100%; height: 400px; margin: 16px 0; }
+.chart-box-sm { width: 100%; height: 320px; margin: 16px 0; }
+.chart-title { font-size: 14px; font-weight: 600; color: #555; margin: 8px 0 4px; }
+.chart-note { font-size: 12px; color: #999; margin: 4px 0 12px; }
+.sub-sector { background: #f8f9fa; border-left: 3px solid #e74c3c; padding: 16px 20px; margin: 16px 0; border-radius: 0 6px 6px 0; }
+.rank-badge { display: inline-block; width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 50%; color: #fff; font-weight: bold; font-size: 14px; margin-right: 8px; }
+.rank-1 { background: #e74c3c; }
+.rank-2 { background: #e67e22; }
+.rank-3 { background: #f39c12; }
+.rank-4 { background: #95a5a6; }
+.rank-5 { background: #bdc3c7; }
+.metric-tag { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; margin: 2px; }
+.tag-red { background: #fdedec; color: #e74c3c; }
+.tag-green { background: #eafaf1; color: #27ae60; }
+.tag-blue { background: #ebf5fb; color: #3498db; }
+.tag-gray { background: #f4f6f7; color: #7f8c8d; }
+.summary-box { background: #fff8e1; border: 1px solid #ffe082; border-radius: 8px; padding: 16px 20px; margin: 16px 0; }
+.risk-box { background: #fdedec; border: 1px solid #f5b7b1; border-radius: 8px; padding: 16px 20px; margin: 16px 0; }
+.disclaimer { background: #f4f6f7; border-radius: 8px; padding: 16px 20px; margin: 20px 0; font-size: 12px; color: #7f8c8d; line-height: 1.6; }
+.source-note { font-size: 11px; color: #aaa; margin: 4px 0; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 768px) { .tldr-grid, .grid-2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>中证A500传媒板块投研分析报告</h1>
+<p class="subtitle">10只传媒成分股深度比较 · 数据截至 2026-08-10 · 基于2021-2025年报+2026Q1季报</p>
+
+<!-- TL;DR -->
+<div class="section">
+<h2>核心结论 (TL;DR)</h2>
+<div class="tldr-grid">
+<div class="tldr-card">
+<h4>游戏板块 = 业绩核心引擎</h4>
+<p>4只游戏股（世纪华通、三七互娱、巨人网络、恺英网络）2025年板块净利+158%，26Q1延续高增。龙头PE仅13-23倍，处历史低位。SLG出海+AI提效是双增量，业绩确定性最高。</p>
+</div>
+<div class="tldr-card green">
+<h4>分众传媒 = 防御+分红首选</h4>
+<p>股息率6.43%居首，ROE 5年均24.9%最高，自由现金流年均73.5亿最强。收购新潮传媒后竞争格局改善，兼具防御与弹性，是"类债券"配置优选。</p>
+</div>
+<div class="tldr-card orange">
+<h4>AI互联网 = 弹性最大但兑现待验证</h4>
+<p>昆仑万维营收+45%但亏损扩大（AI战略投入期），岩山科技PE高达485倍。AI应用正从主题投资转向基本面驱动，商业化兑现是关键拐点。</p>
+</div>
+<div class="tldr-card blue">
+<h4>板块估值处于历史低位</h4>
+<p>传媒板块PE历史分位约22.5%，年内跌幅16%跑输大盘。三七互娱PE仅13.7倍（分位8.9%）、世纪华通PE分位仅4.7%，估值修复空间充足。</p>
+</div>
+</div>
+<div class="summary-box">
+<p><b>一句话总结：</b> 买传媒本质上是买"AI应用商业化兑现 + 游戏出海产品周期 + 高分红现金流防御"三条线的共振。短期看游戏业绩确定性最强，中期看AI应用能否跨过商用门槛，长期看IP价值重估。</p>
+</div>
+</div>
+
+<!-- 行业概况 -->
+<div class="section">
+<h2>一、传媒行业概况</h2>
+<h3>1.1 行业估值与表现</h3>
+<p>截至2026年8月10日，传媒（申万一级）板块年内累计下跌约16.2%，在31个一级行业中排名第23-24位，显著跑输大盘。主因资金偏向AI算力硬件上游、应用端业绩兑现滞后、机构配置下降。但7月起板块情绪回暖（月涨3.09%），出版、电视广播、广告营销领涨。</p>
+<p>估值方面，板块PE（TTM）约26倍，历史分位约22.5%，处于近5年低位区间。这意味着市场对传媒板块的预期已充分下修，向下空间有限，向上弹性取决于AI应用商业化与中报业绩改善。</p>
+<h3>1.2 基本面趋势</h3>
+<p>2025年传媒行业（138家样本）：营收6405亿元（+4.4%），归母净利285亿元（+35.0%），盈利质量改善明显。结构分化显著——<b>游戏板块净利+158%成为核心增长引擎</b>，广告营销边际改善，影视因高基数承压，出版/广电稳健高分红。</p>
+<h3>1.3 三大投资主线</h3>
+<table>
+<tr><th>主线</th><th>核心逻辑</th><th>代表标的</th><th>所处阶段</th></tr>
+<tr><td>AI应用商业化</td><td>从主题投资转向基本面驱动，Token运营/AI营销/多模态内容/Agent四大方向</td><td>蓝色光标、昆仑万维、分众传媒</td><td>早期兑现期</td></tr>
+<tr><td>游戏出海+产品周期</td><td>SLG出海爆款、版号常态化、AI提效降本</td><td>世纪华通、巨人网络、三七互娱、恺英网络</td><td>高景气兑现期</td></tr>
+<tr><td>IP价值重估</td><td>IP长效运营、系列化开发、商业化拓展</td><td>光线传媒、分众传媒</td><td>左侧布局期</td></tr>
+</table>
+<p class="source-note">来源：中航证券、中金公司、华泰证券、华龙证券2026年传媒行业策略报告</p>
+</div>
+
+<!-- 全景对比表 -->
+<div class="section">
+<h2>二、10只传媒股全景对比</h2>
+<p>下表汇总10只中证A500传媒成分股的最新行情与核心财务指标。数据来源：westock实时行情（2026-08-10收盘）+ Excel成分股数据表（2021-2025年报）。</p>
+<table>
+<tr>
+<th>代码</th><th>简称</th><th>细分赛道</th><th>股价(元)</th><th>市值(亿)</th><th>PE(TTM)</th><th>PE分位</th><th>PB</th><th>股息率</th><th>ROE 5年均</th><th>毛利率5年均</th><th>净利率5年均</th><th>FCF 5年均(亿)</th><th>资负率5年均</th><th>年初至今</th>
+</tr>
+<tr><td>002602</td><td>世纪华通</td><td>游戏+AI</td><td>14.31</td><td>1055</td><td>16.79</td><td class="pos">4.7%</td><td>3.31</td><td>0.42%</td><td>2.2%</td><td>60.6%</td><td>-3.1%</td><td>28.7</td><td>28.2%</td><td class="neg">-15.8%</td></tr>
+<tr><td>002027</td><td>分众传媒</td><td>梯媒广告</td><td>5.29</td><td>764</td><td>21.22</td><td>35.9%</td><td>6.01</td><td class="pos">6.43%</td><td class="pos">24.9%</td><td class="pos">65.9%</td><td class="pos">35.2%</td><td class="pos">73.5</td><td>26.2%</td><td class="neg">-26.3%</td></tr>
+<tr><td>300058</td><td>蓝色光标</td><td>数字营销</td><td>16.08</td><td>577</td><td>226.2</td><td class="neg">90.2%</td><td>7.28</td><td>0.06%</td><td>-3.9%</td><td>3.9%</td><td>-0.9%</td><td>6.0</td><td>61.3%</td><td class="pos">+39.7%</td></tr>
+<tr><td>300418</td><td>昆仑万维</td><td>AI/大模型</td><td>44.28</td><td>569</td><td>亏损</td><td>--</td><td>4.44</td><td>0%</td><td>2.6%</td><td>74.3%</td><td>5.5%</td><td>2.6</td><td>20.0%</td><td class="pos">+6.2%</td></tr>
+<tr><td>002558</td><td>巨人网络</td><td>游戏</td><td>29.79</td><td>566</td><td>22.77</td><td>19.8%</td><td>3.55</td><td>1.14%</td><td>10.1%</td><td class="pos">87.2%</td><td class="pos">41.8%</td><td>11.6</td><td>13.0%</td><td class="neg">-30.9%</td></tr>
+<tr><td>002555</td><td>三七互娱</td><td>游戏</td><td>19.98</td><td>442</td><td class="pos">13.71</td><td class="pos">8.9%</td><td>3.36</td><td class="pos">5.13%</td><td class="pos">23.8%</td><td class="pos">80.0%</td><td>16.9%</td><td>28.0</td><td>31.6%</td><td class="neg">-13.1%</td></tr>
+<tr><td>002195</td><td>岩山科技</td><td>AI/互联网</td><td>7.00</td><td>397</td><td>485.1</td><td class="neg">95.9%</td><td>4.02</td><td>0.03%</td><td>2.3%</td><td>46.2%</td><td>21.5%</td><td>1.3</td><td class="pos">4.1%</td><td>-1.2%</td></tr>
+<tr><td>002517</td><td>恺英网络</td><td>游戏</td><td>18.31</td><td>391</td><td>18.06</td><td>18.0%</td><td>3.86</td><td>0.54%</td><td class="pos">24.7%</td><td class="pos">78.3%</td><td class="pos">35.3%</td><td>13.7</td><td>19.9%</td><td class="neg">-15.9%</td></tr>
+<tr><td>002131</td><td>利欧股份</td><td>数字营销</td><td>5.40</td><td>366</td><td>亏损</td><td>--</td><td>2.88</td><td>0.63%</td><td>0.4%</td><td>8.4%</td><td>0.1%</td><td>-4.4</td><td>41.3%</td><td>-3.8%</td></tr>
+<tr><td>300251</td><td>光线传媒</td><td>影视</td><td>12.02</td><td>353</td><td>亏损</td><td>--</td><td>3.68</td><td>1.25%</td><td>3.0%</td><td>40.2%</td><td>-7.3%</td><td>5.7</td><td class="pos">9.9%</td><td class="neg">-25.9%</td></tr>
+</table>
+<p class="source-note">来源：westock-data实时行情（2026-08-10）+ 中证A500成分股行业分类表（2021-2025年报数据）。红色为正/优，绿色为负/弱（A股惯例）。</p>
+</div>
+
+<!-- 估值与市值 -->
+<div class="section">
+<h2>三、市值与估值对比</h2>
+<div class="grid-2">
+<div>
+<p class="chart-title">图1：总市值对比（亿元，2026-08-10收盘）</p>
+<div id="chart1" class="chart-box-sm"></div>
+</div>
+<div>
+<p class="chart-title">图2：PE(TTM)与PB对比（仅盈利公司）</p>
+<div id="chart2" class="chart-box-sm"></div>
+</div>
+</div>
+<div class="grid-2">
+<div>
+<p class="chart-title">图3：股息率对比（%，TTM）</p>
+<div id="chart3" class="chart-box-sm"></div>
+</div>
+<div>
+<p class="chart-title">图4：PE历史分位（越低越便宜）</p>
+<div id="chart4" class="chart-box-sm"></div>
+</div>
+</div>
+<p class="chart-note">注：利欧股份、光线传媒、昆仑万维当前TTM亏损，PE不适用，按PB估值。蓝色光标、岩山科技PE极高（226x/485x），纵轴已截断。</p>
+<p class="source-note">来源：westock-data（2026-08-10收盘）</p>
+</div>
+
+<!-- 盈利能力 -->
+<div class="section">
+<h2>四、盈利能力对比</h2>
+<div class="grid-2">
+<div>
+<p class="chart-title">图5：ROE 5年平均（%）</p>
+<div id="chart5" class="chart-box-sm"></div>
+</div>
+<div>
+<p class="chart-title">图6：毛利率 vs 净利率（5年平均，%）</p>
+<div id="chart6" class="chart-box-sm"></div>
+</div>
+</div>
+<p>分众传媒以24.9%的5年平均ROE居首，恺英网络（24.7%）和三七互娱（23.8%）紧随其后——这三家是传媒板块中盈利能力最强的"优等生"。巨人网络毛利率高达87.2%居首（游戏行业特性），但ROE仅10.1%反映资产周转率偏低。蓝色光标ROE为负（-3.9%），盈利质量最弱。</p>
+<p class="source-note">来源：中证A500成分股行业分类表（2021-2025年报，5年算术平均）</p>
+</div>
+
+<!-- 现金流与财务安全 -->
+<div class="section">
+<h2>五、现金流与财务安全</h2>
+<div class="grid-2">
+<div>
+<p class="chart-title">图7：自由现金流5年均值（亿元）</p>
+<div id="chart7" class="chart-box-sm"></div>
+</div>
+<div>
+<p class="chart-title">图8：资产负债率5年平均（%）</p>
+<div id="chart8" class="chart-box-sm"></div>
+</div>
+</div>
+<p>分众传媒自由现金流年均73.5亿元，远超第二名世纪华通（28.7亿），是板块内现金创造力最强的公司。利欧股份FCF为负（-4.4亿），反映其数字营销业务重资产运营、回款慢的特征。</p>
+<p>财务安全方面，岩山科技（4.1%）、光线传媒（9.9%）、巨人网络（13.0%）资产负债率最低。蓝色光标高达61.3%反映其高杠杆扩张模式，需关注偿债压力。</p>
+<p class="source-note">来源：中证A500成分股行业分类表（2021-2025年报，5年算术平均）</p>
+</div>
+
+<!-- 成长性与收益率 -->
+<div class="section">
+<h2>六、成长性与收益率对比</h2>
+<div class="grid-2">
+<div>
+<p class="chart-title">图9：营收5年趋势（亿元）</p>
+<div id="chart9" class="chart-box-sm"></div>
+</div>
+<div>
+<p class="chart-title">图10：年化收益率对比（%）</p>
+<div id="chart10" class="chart-box-sm"></div>
+</div>
+</div>
+<p>营收趋势看，世纪华通从2021年141亿增长至2025年379亿（CAGR约28%），主要靠SLG出海产品放量。恺英网络从24亿增至53亿（CAGR约22%），增长质量高。巨人网络从21亿增至50亿，但波动较大。</p>
+<p>收益率方面，蓝色光标近1年回报高达99.9%（AI营销概念催化），恺英网络5年年化34%居首。光线传媒近1年回撤40%（高基数效应），是典型的"业绩兑现后估值消化"案例。</p>
+<p class="source-note">来源：中证A500成分股行业分类表（2021-2025年报）+ 后复权股价计算</p>
+</div>
+
+<!-- 分赛道深度分析 -->
+<div class="section">
+<h2>七、分赛道深度分析</h2>
+
+<h3>7.1 游戏板块（4只）——业绩确定性最高</h3>
+<div class="sub-sector">
+<p>游戏是2025-2026年传媒盈利改善最显著的子板块。2025年A股游戏板块营收1169亿（+23%），归母净利139亿（+158%）；26Q1营收+20%、净利+54%，净利率提升至16.7%。版号常态化（2026年累计过审1147款，7月单月197款创近五年新高）保障供给侧。</p>
+<table>
+<tr><th>指标</th><th>世纪华通 002602</th><th>三七互娱 002555</th><th>巨人网络 002558</th><th>恺英网络 002517</th></tr>
+<tr><td>26Q1营收</td><td>110.1亿(+35%)</td><td>37.2亿(-12%)</td><td>23.3亿(+222%)</td><td>22.2亿(+64%)</td></tr>
+<tr><td>26Q1归母净利</td><td>20.3亿(+50%)</td><td>8.7亿(+59%)</td><td>10.8亿(+211%)</td><td>7.8亿(+51%)</td></tr>
+<tr><td>PE(TTM)</td><td>16.8x</td><td class="pos">13.7x</td><td>22.8x</td><td>18.1x</td></tr>
+<tr><td>核心看点</td><td>SLG出海双爆款《Whiteout Survival》《Kingshot》全球TOP10</td><td>高股息5.1%+利润高增+SLG新品储备</td><td>毛利率95%行业第一+《超自然行动组》流水破50亿</td><td>"传奇盒子"平台化+AI游戏EVE+新游储备丰富</td></tr>
+<tr><td>券商评级</td><td>多家"买入"</td><td>多家"买入"</td><td>多家"买入"</td><td>多家"买入"</td></tr>
+</table>
+<p><b>一句话本质：</b> 买游戏股本质上是买"SLG出海产品周期 + 版号红利 + AI降本提效"三重逻辑的叠加。世纪华通是规模龙头，三七互娱是性价比首选（最低PE+最高股息），巨人网络是利润爆发力最强，恺英网络是平台化转型预期差最大。</p>
+</div>
+
+<h3>7.2 广告营销板块（3只）——AI赋能+高分红</h3>
+<div class="sub-sector">
+<p>2025年广告营销板块营收1836亿（+7.7%），归母净利25.7亿（-42.3%，主因分众计提数禾科技减值21.5亿）；26Q1营收+17%、净利+21%，边际改善。AI赋能"策略-素材-投放-归因-优化"全链路，GEO（生成式引擎优化）成为新战略赛道。</p>
+<table>
+<tr><th>指标</th><th>分众传媒 002027</th><th>蓝色光标 300058</th><th>利欧股份 002131</th></tr>
+<tr><td>定位</td><td>梯媒龙头，收购新潮传媒后格局改善</td><td>数字营销/AI营销龙头，出海+AI双驱动</td><td>数字营销+机械制造双主业，盈利偏弱</td></tr>
+<tr><td>2025营收</td><td>127.6亿(+4.1%)</td><td>686.9亿(+13%)</td><td>200.5亿(-5.0%)</td></tr>
+<tr><td>26Q1营收</td><td>29.2亿(+2.0%)</td><td>188.1亿(+31.9%)</td><td>微利0.3亿(-71%)</td></tr>
+<tr><td>股息率</td><td class="pos">6.43%</td><td>0.06%</td><td>0.63%</td></tr>
+<tr><td>ROE 5年均</td><td class="pos">24.9%</td><td>-3.9%</td><td>0.4%</td></tr>
+<tr><td>核心逻辑</td><td>"碰一下"品效合一+高分红+格局改善</td><td>BlueAI+火山方舟深度合作+TikTok东南亚电商</td><td>AI营销布局待兑现，主业承压</td></tr>
+</table>
+<p><b>一句话本质：</b> 分众传媒买的是"梯媒垄断格局改善 + 类债券高分红现金流"；蓝色光标买的是"AI营销全链路商业化的高弹性"；利欧股份当前位置性价比不高。</p>
+</div>
+
+<h3>7.3 影视板块（1只）——IP+AI重塑，左侧布局</h3>
+<div class="sub-sector">
+<p>光线传媒（300251）是国产动画电影龙头。2025年靠《哪吒之魔童闹海》爆款实现营收40.4亿（+155%）、净利16.7亿（+473%）。但26Q1高基数回落（营收-94%、净利-99%），属正常波动。公司向"IP创造者与运营商"转型，"哪吒系列""大鱼海棠"等IP储备丰富。AI降本增效重塑影视生产，AI漫剧（2025年市场规模近200亿）成为新兴赛道。</p>
+<p><b>一句话本质：</b> 买光线传媒本质上是买"国产动画IP工业化运营能力 + AI降本增效对内容供给侧的重塑"。短期高基数消化期，中长期看IP长效运营与商业化拓展。</p>
+<p class="source-note">来源：华泰证券研报（2026-04-22，目标价17.39元，"买入"）</p>
+</div>
+
+<h3>7.4 AI互联网板块（2只）——弹性最大，兑现待验证</h3>
+<div class="sub-sector">
+<p>昆仑万维（300418）是A股稀缺的"大模型+出海应用"全产业链标的。2025年营收82亿（+45%），天工AI收入23.7亿（+252%），AI短剧收入16.2亿（+865%，月流水近3600万美元、ARR超4亿美元）。但归母净利亏损15.9亿（战略投入期），当前按PS估值。Opera（AI原生浏览器）收入43.8亿（+28%）为现金牛，海外收入占94%。</p>
+<p>岩山科技（002195）主营2345导航等互联网信息服务+AI布局（Yan大模型、脑机接口、智能辅助驾驶），但AI业务尚未形成规模化收入，利润主要来自投资收益。PE高达485倍，题材属性较强。</p>
+<p><b>一句话本质：</b> 昆仑万维买的是"AI应用出海商业化的先发优势兑现"，岩山科技更偏"AI概念+题材"属性，业绩兑现仍需较长观察期。</p>
+<p class="source-note">来源：东方财富/长江证券/天风证券研报（昆仑万维"买入"）+ 中航证券传媒行业深度报告</p>
+</div>
+</div>
+
+<!-- 综合雷达图 -->
+<div class="section">
+<h2>八、综合评分雷达图</h2>
+<p>选取盈利能力最强的4只股票做多维度雷达对比，6个维度均归一化至0-100分（越高越好）。</p>
+<div id="chart11" class="chart-box"></div>
+<p>分众传媒在盈利能力、现金流、财务安全、股东回报四个维度领先，综合质地最佳；三七互娱在估值性价比和股东回报上突出；恺英网络盈利能力和成长性俱佳但股息率偏低；巨人网络毛利率和财务安全占优但ROE和股息率偏弱。</p>
+<p class="source-note">来源：基于Excel 5年数据+实时行情归一化计算</p>
+</div>
+
+<!-- 投资逻辑与排序 -->
+<div class="section">
+<h2>九、投资逻辑与排序</h2>
+<h3>9.1 按业绩确定性分层</h3>
+<table>
+<tr><th>层级</th><th>标的</th><th>核心逻辑</th><th>主要风险</th></tr>
+<tr><td><span class="rank-badge rank-1">1</span>业绩兑现层</td><td>世纪华通、三七互娱、分众传媒、恺英网络、巨人网络</td><td>游戏出海产品周期+高分红现金流+低估值，券商一致"买入"</td><td>产品流水回落、买量成本上升</td></tr>
+<tr><td><span class="rank-badge rank-2">2</span>弹性成长层</td><td>蓝色光标、昆仑万维</td><td>AI营销/大模型出海高营收增速，但估值高/盈利未稳</td><td>AI商业化兑现不及预期、亏损扩大</td></tr>
+<tr><td><span class="rank-badge rank-3">3</span>左侧布局层</td><td>光线传媒</td><td>IP储备丰富，高基数消化后看新品周期</td><td>票房波动大、新品上线不确定性</td></tr>
+<tr><td><span class="rank-badge rank-4">4</span>观察/规避层</td><td>岩山科技、利欧股份</td><td>AI概念待验证/主业承压，性价比不高</td><td>估值极高、业绩兑现遥遥无期</td></tr>
+</table>
+<h3>9.2 不同投资目的推荐</h3>
+<table>
+<tr><th>投资目的</th><th>首选</th><th>理由</th></tr>
+<tr><td>中长期配置</td><td>分众传媒（002027）</td><td>股息率6.4%+ROE 25%+FCF 73亿，"类债券"属性+格局改善弹性</td></tr>
+<tr><td>成长配置</td><td>三七互娱（002555）</td><td>PE仅13.7x（分位8.9%）+股息率5.1%+26Q1利润+59%，估值与成长双重安全垫</td></tr>
+<tr><td>弹性博弈</td><td>世纪华通（002602）</td><td>游戏规模绝对龙头+SLG出海双爆款+PE分位仅4.7%，业绩弹性最大</td></tr>
+<tr><td>AI主题</td><td>昆仑万维（300418）</td><td>A股稀缺大模型+出海应用标的，AI短剧ARR超4亿美元，营收高增</td></tr>
+</table>
+<div class="summary-box">
+<p><b>核心观点：</b> 当前传媒板块处于"估值低位+基本面分化+AI产业化落地窗口期"。游戏是业绩确定性最高的赛道（龙头PE仅13-17倍），广告营销受益AI投放与高分红兼具防御与弹性，影视处于高基数后左侧布局期，AI互联网弹性最大但盈利兑现尚需时日。<b>建议优先配置游戏龙头+分众传媒，关注AI应用商业化拐点。</b></p>
+</div>
+</div>
+
+<!-- 风险提示 -->
+<div class="section">
+<h2>十、风险提示</h2>
+<div class="risk-box">
+<ul>
+<li><b>AI应用商业化不及预期：</b> AI应用仍处于早期阶段，Token运营、AI营销、AI短剧等方向的商业化变现节奏不确定，可能导致相关公司持续亏损或业绩低于预期。</li>
+<li><b>游戏买量成本上升：</b> 游戏行业买量竞争加剧，获客成本持续上升可能侵蚀利润率，影响游戏公司盈利质量。</li>
+<li><b>内容供给不及预期：</b> 电影票房、短剧/漫剧内容供给不足或表现不及预期，影响影视公司和内容平台业绩。</li>
+<li><b>广告主预算恢复不及预期：</b> 宏观经济波动可能导致广告主投放预算收缩，影响广告营销公司收入。</li>
+<li><b>行业竞争加剧：</b> 游戏出海竞争白热化、AI大模型同质化竞争，可能导致市场份额和利润率双降。</li>
+<li><b>政策与监管变化：</b> 游戏版号政策、AI监管规则、短剧监管趋严等政策变化可能影响行业景气。</li>
+<li><b>商誉减值风险：</b> 世纪华通商誉117.7亿（占比36.4%）、昆仑万维商誉47.6亿（占比38.9%），存在减值风险。</li>
+<li><b>高杠杆风险：</b> 蓝色光标资产负债率61.3%，需关注偿债压力和流动性风险。</li>
+</ul>
+</div>
+</div>
+
+<!-- 数据来源 -->
+<div class="section">
+<h2>数据来源说明</h2>
+<table>
+<tr><th>数据类型</th><th>来源</th><th>时点</th></tr>
+<tr><td>实时行情（股价/市值/PE/PB/股息率/YTD）</td><td>westock-data</td><td>2026-08-10收盘</td></tr>
+<tr><td>5年财务数据（ROE/毛利率/净利率/营收/现金流等）</td><td>中证A500成分股行业分类表（Excel）</td><td>2021-2025年报</td></tr>
+<tr><td>26Q1季报数据</td><td>neodata结构化财务数据</td><td>2026年一季报</td></tr>
+<tr><td>行业概况与竞争格局</td><td>中航证券/中金/华泰/华龙证券研报</td><td>2026年行业策略报告</td></tr>
+<tr><td>资金流向与技术面</td><td>westock-data</td><td>2026-08-10</td></tr>
+</table>
+</div>
+
+<!-- 免责声明 -->
+<div class="disclaimer">
+<p><b>免责声明：</b> 以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</p>
+</div>
+
+</div>
+
+<script>
+// Data arrays
+var allNames = ['世纪华通', '分众传媒', '蓝色光标', '昆仑万维', '巨人网络', '三七互娱', '岩山科技', '恺英网络', '利欧股份', '光线传媒'];
+var allCodes = ['002602', '002027', '300058', '300418', '002558', '002555', '002195', '002517', '002131', '300251'];
+var mktCaps = [1055, 764, 577, 569, 566, 442, 397, 391, 366, 353];
+
+// Chart 1: Market Cap
+echarts.init(document.getElementById('chart1')).setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+    xAxis: { type: 'category', data: allNames, axisLabel: { rotate: 30, fontSize: 11 } },
+    yAxis: { type: 'value', name: '市值(亿)' },
+    series: [{
+        type: 'bar',
+        data: mktCaps,
+        itemStyle: { color: '#3498db' },
+        label: { show: true, position: 'top', fontSize: 10 }
+    }]
+});
+
+// Chart 2: PE vs PB (profitable only)
+var peNames = ['三七互娱', '世纪华通', '恺英网络', '分众传媒', '巨人网络', '蓝色光标', '岩山科技'];
+var peData = [13.71, 16.79, 18.06, 21.22, 22.77, 226.16, 485.14];
+var pbData = [3.36, 3.31, 3.86, 6.01, 3.55, 7.28, 4.02];
+echarts.init(document.getElementById('chart2')).setOption({
+    tooltip: { trigger: 'axis' },
+    legend: { data: ['PE(TTM)', 'PB'] },
+    grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+    xAxis: { type: 'category', data: peNames, axisLabel: { rotate: 30, fontSize: 11 } },
+    yAxis: [
+        { type: 'value', name: 'PE', max: 30 },
+        { type: 'value', name: 'PB', max: 10 }
+    ],
+    series: [
+        { name: 'PE(TTM)', type: 'bar', data: [13.71, 16.79, 18.06, 21.22, 22.77, 30, 30], itemStyle: { color: '#e74c3c' }, label: { show: true, position: 'top', fontSize: 9, formatter: function(p) { return peData[p.dataIndex]; } } },
+        { name: 'PB', type: 'line', yAxisIndex: 1, data: pbData, itemStyle: { color: '#2ecc71' }, label: { show: true, fontSize: 9 } }
+    ]
+});
+
+// Chart 3: Dividend Yield
+var divData = [0.42, 6.43, 0.06, 0, 1.14, 5.13, 0.03, 0.54, 0.63, 1.25];
+echarts.init(document.getElementById('chart3')).setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+    xAxis: { type: 'category', data: allNames, axisLabel: { rotate: 30, fontSize: 11 } },
+    yAxis: { type: 'value', name: '股息率(%)' },
+    series: [{
+        type: 'bar',
+        data: divData,
+        itemStyle: { color: '#e67e22' },
+        label: { show: true, position: 'top', fontSize: 9, formatter: '{c}%' }
+    }]
+});
+
+// Chart 4: PE Percentile
+var pePctData = [4.7, 35.9, 90.2, null, 19.8, 8.9, 95.9, 18.0, null, null];
+var pePctShow = [4.7, 35.9, 90.2, 0, 19.8, 8.9, 95.9, 18.0, 0, 0];
+echarts.init(document.getElementById('chart4')).setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: function(p) { var v = pePctData[p[0].dataIndex]; return p[0].name + ': ' + (v !== null ? v + '%' : '不适用(亏损)'); } },
+    grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+    xAxis: { type: 'category', data: allNames, axisLabel: { rotate: 30, fontSize: 11 } },
+    yAxis: { type: 'value', name: 'PE分位(%)', max: 100 },
+    series: [{
+        type: 'bar',
+        data: pePctShow,
+        itemStyle: { color: function(p) { return p.value > 70 ? '#27ae60' : (p.value < 30 ? '#e74c3c' : '#f39c12'); } },
+        label: { show: true, position: 'top', fontSize: 9, formatter: function(p) { var v = pePctData[p.dataIndex]; return v !== null ? v + '%' : 'N/A'; } }
+    }]
+});
+
+// Chart 5: ROE 5y avg
+var roeData = [2.2, 24.9, -3.9, 2.6, 10.1, 23.8, 2.3, 24.7, 0.4, 3.0];
+echarts.init(document.getElementById('chart5')).setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+    xAxis: { type: 'category', data: allNames, axisLabel: { rotate: 30, fontSize: 11 } },
+    yAxis: { type: 'value', name: 'ROE(%)' },
+    series: [{
+        type: 'bar',
+        data: roeData,
+        itemStyle: { color: function(p) { return p.value >= 15 ? '#e74c3c' : (p.value < 0 ? '#27ae60' : '#3498db'); } },
+        label: { show: true, position: 'top', fontSize: 9, formatter: '{c}%' }
+    }]
+});
+
+// Chart 6: Gross Margin vs Net Margin
+var gmData = [60.6, 65.9, 3.9, 74.3, 87.2, 80.0, 46.2, 78.3, 8.4, 40.2];
+var nmData = [-3.1, 35.2, -0.9, 5.5, 41.8, 16.9, 21.5, 35.3, 0.1, -7.3];
+echarts.init(document.getElementById('chart6')).setOption({
+    tooltip: { trigger: 'axis' },
+    legend: { data: ['毛利率', '净利率'] },
+    grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+    xAxis: { type: 'category', data: allNames, axisLabel: { rotate: 30, fontSize: 11 } },
+    yAxis: { type: 'value', name: '%' },
+    series: [
+        { name: '毛利率', type: 'bar', data: gmData, itemStyle: { color: '#9b59b6' } },
+        { name: '净利率', type: 'bar', data: nmData, itemStyle: { color: '#e74c3c' } }
+    ]
+});
+
+// Chart 7: FCF 5y avg
+var fcfData = [28.7, 73.5, 6.0, 2.6, 11.6, 28.0, 1.3, 13.7, -4.4, 5.7];
+echarts.init(document.getElementById('chart7')).setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+    xAxis: { type: 'category', data: allNames, axisLabel: { rotate: 30, fontSize: 11 } },
+    yAxis: { type: 'value', name: 'FCF(亿)' },
+    series: [{
+        type: 'bar',
+        data: fcfData,
+        itemStyle: { color: function(p) { return p.value >= 20 ? '#e74c3c' : (p.value < 0 ? '#27ae60' : '#3498db'); } },
+        label: { show: true, position: 'top', fontSize: 9 }
+    }]
+});
+
+// Chart 8: Asset Liability Ratio
+var alrData = [28.2, 26.2, 61.3, 20.0, 13.0, 31.6, 4.1, 19.9, 41.3, 9.9];
+echarts.init(document.getElementById('chart8')).setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+    xAxis: { type: 'category', data: allNames, axisLabel: { rotate: 30, fontSize: 11 } },
+    yAxis: { type: 'value', name: '资产负债率(%)' },
+    series: [{
+        type: 'bar',
+        data: alrData,
+        itemStyle: { color: function(p) { return p.value > 50 ? '#27ae60' : (p.value < 15 ? '#e74c3c' : '#3498db'); } },
+        label: { show: true, position: 'top', fontSize: 9, formatter: '{c}%' }
+    }]
+});
+
+// Chart 9: Revenue 5-year trend
+var revYears = ['2021', '2022', '2023', '2024', '2025'];
+var revData = {
+    '世纪华通': [141.4, 114.8, 132.9, 226.2, 379.0],
+    '分众传媒': [148.4, 94.3, 119.0, 122.6, 127.6],
+    '蓝色光标': [142.6, 323.6, 511.0, 686.9, 188.1],
+    '三七互娱': [162.2, 164.1, 165.5, 174.4, 159.7],
+    '巨人网络': [21.2, 20.4, 29.2, 29.2, 50.5],
+    '恺英网络': [23.8, 37.3, 43.0, 51.2, 53.3],
+    '昆仑万维': [48.5, 47.4, 49.2, 56.6, 82.0],
+    '光线传媒': [11.7, 7.6, 15.5, 15.9, 40.4],
+    '岩山科技': [9.3, 6.7, 5.7, 6.6, 6.5],
+    '利欧股份': [202.8, 202.7, 204.7, 211.7, 200.5]
+};
+var revSeries = [];
+var revColors = ['#e74c3c', '#3498db', '#2ecc71', '#9b59b6', '#f39c12', '#1abc9c', '#e67e22', '#34495e', '#95a5a6', '#d35400'];
+var ci = 0;
+for (var name in revData) {
+    revSeries.push({ name: name, type: 'line', data: revData[name], symbolSize: 6, lineStyle: { width: 2 }, itemStyle: { color: revColors[ci] } });
+    ci++;
+}
+echarts.init(document.getElementById('chart9')).setOption({
+    tooltip: { trigger: 'axis' },
+    legend: { data: Object.keys(revData), bottom: 0, type: 'scroll', fontSize: 10 },
+    grid: { left: '3%', right: '4%', bottom: '15%', containLabel: true },
+    xAxis: { type: 'category', data: revYears },
+    yAxis: { type: 'value', name: '营收(亿)' },
+    series: revSeries
+});
+
+// Chart 10: Annualized Returns
+var ret1y = [5.4, -14.0, 99.9, 2.1, 21.2, 20.8, 16.9, -4.8, 19.7, -40.3];
+var ret3y = [34.5, -3.6, 17.1, 0.4, 26.5, -4.5, 27.3, 4.6, 25.0, 10.3];
+var ret5y = [20.9, 0.2, 21.0, 16.5, 22.3, 6.1, 27.6, 34.1, 15.1, 6.1];
+echarts.init(document.getElementById('chart10')).setOption({
+    tooltip: { trigger: 'axis' },
+    legend: { data: ['近1年', '近3年', '近5年'], bottom: 0 },
+    grid: { left: '3%', right: '4%', bottom: '12%', containLabel: true },
+    xAxis: { type: 'category', data: allNames, axisLabel: { rotate: 30, fontSize: 11 } },
+    yAxis: { type: 'value', name: '年化收益率(%)' },
+    series: [
+        { name: '近1年', type: 'bar', data: ret1y, itemStyle: { color: '#e74c3c' } },
+        { name: '近3年', type: 'bar', data: ret3y, itemStyle: { color: '#3498db' } },
+        { name: '近5年', type: 'bar', data: ret5y, itemStyle: { color: '#2ecc71' } }
+    ]
+});
+
+// Chart 11: Radar Chart - Top 4
+echarts.init(document.getElementById('chart11')).setOption({
+    tooltip: {},
+    legend: { data: ['分众传媒', '三七互娱', '恺英网络', '巨人网络'], bottom: 0 },
+    radar: {
+        indicator: [
+            { name: '盈利能力(ROE)', max: 100 },
+            { name: '成长性(净利增速)', max: 100 },
+            { name: '估值性价比(1/PE)', max: 100 },
+            { name: '现金流(FCF)', max: 100 },
+            { name: '财务安全(1-资负率)', max: 100 },
+            { name: '股东回报(股息率)', max: 100 }
+        ],
+        radius: '65%'
+    },
+    series: [{
+        type: 'radar',
+        data: [
+            { name: '分众传媒', value: [100, 27, 64, 100, 74, 100], itemStyle: { color: '#e74c3c' }, areaStyle: { opacity: 0.15 } },
+            { name: '三七互娱', value: [95, 13, 100, 38, 68, 80], itemStyle: { color: '#3498db' }, areaStyle: { opacity: 0.15 } },
+            { name: '恺英网络', value: [99, 100, 76, 19, 80, 8], itemStyle: { color: '#2ecc71' }, areaStyle: { opacity: 0.15 } },
+            { name: '巨人网络', value: [40, 64, 60, 16, 87, 18], itemStyle: { color: '#9b59b6' }, areaStyle: { opacity: 0.15 } }
+        ]
+    }]
+});
+</script>
+
+</body>
+</html>

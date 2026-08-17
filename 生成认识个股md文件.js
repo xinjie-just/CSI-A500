@@ -4,8 +4,8 @@ const XLSX = require("xlsx");
 
 // ====================== 配置项 ======================
 const CONFIG = {
-  startRow: 492,
-  endRow: 492,
+  startRow: 500,
+  endRow: 500,
   excelPath: "中证A500成分股行业分类_排序后.xlsx",
   outputDir: "./output_md/通信服务",
 };

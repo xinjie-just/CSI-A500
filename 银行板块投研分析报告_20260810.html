@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中证A500银行板块投研分析报告</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Microsoft YaHei","Helvetica Neue",Arial,sans-serif;background:#f5f6f8;color:#2c3e50;line-height:1.8;font-size:15px}
+  .container{max-width:1180px;margin:0 auto;padding:24px 20px}
+  /* Header */
+  .report-header{background:linear-gradient(135deg,#1a3a5c 0%,#2c5f8a 50%,#1a5276 100%);color:#fff;padding:48px 40px;border-radius:16px;margin-bottom:32px;box-shadow:0 8px 32px rgba(26,58,92,.25)}
+  .report-header h1{font-size:30px;font-weight:700;letter-spacing:1px;margin-bottom:10px}
+  .report-header .sub{font-size:15px;opacity:.85;margin-bottom:16px}
+  .report-header .meta{display:flex;gap:24px;flex-wrap:wrap;font-size:13px;opacity:.75}
+  .report-header .meta span{display:flex;align-items:center;gap:6px}
+  .report-header .meta b{color:#5dade2}
+  /* Section */
+  .section{background:#fff;border-radius:14px;padding:32px 28px;margin-bottom:24px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+  .section-title{font-size:22px;font-weight:700;color:#1a3a5c;border-left:5px solid #2c5f8a;padding-left:14px;margin-bottom:22px}
+  .sub-title{font-size:17px;font-weight:600;color:#2c5f8a;margin:24px 0 14px}
+  /* TL;DR cards */
+  .tldr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:8px}
+  .tldr-card{background:linear-gradient(135deg,#f0f6fc,#e8f0fe);border:1px solid #d0dcea;border-radius:12px;padding:20px;position:relative;overflow:hidden}
+  .tldr-card::before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:#2c5f8a}
+  .tldr-card .badge{font-size:11px;color:#fff;background:#2c5f8a;padding:2px 10px;border-radius:20px;display:inline-block;margin-bottom:10px}
+  .tldr-card h3{font-size:16px;color:#1a3a5c;margin-bottom:8px}
+  .tldr-card p{font-size:13px;color:#555;line-height:1.7}
+  .tldr-card .num{font-size:28px;font-weight:700;color:#c0392b}
+  /* Table */
+  .data-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
+  .data-table th{background:#1a3a5c;color:#fff;padding:10px 8px;text-align:center;font-weight:500;position:sticky;top:0}
+  .data-table td{padding:8px 6px;text-align:center;border-bottom:1px solid #e8eaed}
+  .data-table tr:nth-child(even){background:#f8fafe}
+  .data-table tr:hover{background:#eef4fc}
+  .data-table .left{text-align:left;padding-left:12px}
+  .data-table .stock-name{font-weight:600;color:#1a3a5c}
+  .data-table .red{color:#c0392b;font-weight:600}
+  .data-table .green{color:#1e8449;font-weight:600}
+  /* Chart */
+  .chart-box{width:100%;height:420px;margin:20px 0;border-radius:10px;overflow:hidden}
+  .chart-box.small{height:340px}
+  .chart-title{font-size:14px;font-weight:600;color:#555;text-align:center;margin-bottom:8px}
+  .chart-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  /* Key metric badges */
+  .metric-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .metric-badge{background:#fff;border:1px solid #d5d8dc;border-radius:8px;padding:10px 18px;text-align:center;min-width:120px}
+  .metric-badge .label{font-size:11px;color:#888;margin-bottom:4px}
+  .metric-badge .value{font-size:20px;font-weight:700;color:#1a3a5c}
+  .metric-badge .value.red{color:#c0392b}
+  /* Text content */
+  p{margin-bottom:12px;font-size:14.5px;color:#444}
+  .highlight{background:#fef9e7;padding:14px 18px;border-left:4px solid #f39c12;border-radius:6px;margin:16px 0}
+  .highlight-blue{background:#eaf2f8;padding:14px 18px;border-left:4px solid #2c5f8a;border-radius:6px;margin:16px 0}
+  .risk-box{background:#fdf2f2;padding:14px 18px;border-left:4px solid #c0392b;border-radius:6px;margin:16px 0}
+  /* Tier list */
+  .tier{border-radius:12px;padding:20px 24px;margin-bottom:14px}
+  .tier-1{background:linear-gradient(135deg,#fef9e7,#fdf2e0);border:1px solid #f0c040}
+  .tier-2{background:linear-gradient(135deg,#eaf2f8,#dbeafe);border:1px solid #5dade2}
+  .tier-3{background:linear-gradient(135deg,#eafaf1,#d5f5e3);border:1px solid #27ae60}
+  .tier-4{background:linear-gradient(135deg,#f5eef8,#e8daef);border:1px solid #8e44ad}
+  .tier h3{font-size:16px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .tier .tier-label{font-size:12px;color:#fff;padding:2px 12px;border-radius:20px}
+  .tier-1 .tier-label{background:#e67e22}
+  .tier-2 .tier-label{background:#2c5f8a}
+  .tier-3 .tier-label{background:#27ae60}
+  .tier-4 .tier-label{background:#8e44ad}
+  .tier p{font-size:13px;color:#555;margin-bottom:6px}
+  /* Individual bank card */
+  .bank-card{background:#fff;border:1px solid #e0e3e7;border-radius:12px;padding:20px;margin-bottom:16px}
+  .bank-card h3{font-size:17px;color:#1a3a5c;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .bank-card .tag{font-size:11px;color:#fff;padding:2px 10px;border-radius:20px;background:#2c5f8a}
+  .bank-card .tag.state{background:#1a5276}
+  .bank-card .tag.joint{background:#c0392b}
+  .bank-card .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+  .bank-card .metric{text-align:center;background:#f8fafe;border-radius:6px;padding:8px}
+  .bank-card .metric .ml{font-size:11px;color:#888}
+  .bank-card .metric .mv{font-size:16px;font-weight:700;color:#1a3a5c}
+  .bank-card .metric .mv.red{color:#c0392b}
+  .bank-card .essence{font-size:13px;color:#666;background:#f8fafe;border-radius:6px;padding:10px 14px;margin-top:8px;border-left:3px solid #2c5f8a}
+  /* Footer */
+  .footer{text-align:center;padding:24px;color:#999;font-size:12px;border-top:1px solid #e0e3e7;margin-top:24px}
+  /* Disclaimer */
+  .disclaimer{background:#f8f9fa;border:1px dashed #ccc;border-radius:8px;padding:16px 20px;margin:20px 0;font-size:12px;color:#888}
+  .disclaimer b{color:#555}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- Header -->
+<div class="report-header">
+  <h1>中证A500银行板块投研分析报告</h1>
+  <div class="sub">9只成分股深度比较 · 5年财务数据 + 2026Q1季报 + 实时行情</div>
+  <div class="meta">
+    <span>数据截至: <b>2026-08-10</b></span>
+    <span>覆盖标的: <b>9只</b>（国有大行5 + 股份行4）</span>
+    <span>图表数量: <b>10张</b></span>
+    <span>数据源: Excel财务数据 + 实时行情 + 券商研报</span>
+  </div>
+</div>
+
+<!-- TL;DR -->
+<div class="section">
+  <div class="section-title">核心结论 (TL;DR)</div>
+  <div class="tldr-grid">
+    <div class="tldr-card">
+      <span class="badge">估值</span>
+      <h3>历史极低估值 + 高股息</h3>
+      <p>板块PB仅<span class="num">0.66x</span>（历史分位0.95%，接近最低），股息率TTM <span class="num">4.40%</span>（分位97.29%），9只成分股全部破净，PB最低0.40x。</p>
+    </div>
+    <div class="tldr-card">
+      <span class="badge">基本面拐点</span>
+      <h3>净息差"L型"筑底确认</h3>
+      <p>2026Q1六大行净息差均值<span class="num">1.30%</span>，环比仅降1BP；42家上市银行中37家利息净收入正增长，行业盈利拐点已现。</p>
+    </div>
+    <div class="tldr-card">
+      <span class="badge">业绩提速</span>
+      <h3>国有大行利润增速全面回升</h3>
+      <p>工/农/中/交2026Q1归母净利增速均超3%，农行+4.52%领跑；浦发2025全年<span class="num">+10.52%</span>居首，平安26Q1扭转连续两年"双降"。</p>
+    </div>
+    <div class="tldr-card">
+      <span class="badge">一句话</span>
+      <h3>低估值修复 + 高股息防御 + 息差企稳 = 银行股三重安全垫</h3>
+      <p>在市场波动加剧环境下，银行板块PB/ROE严重错配，平均股息率4%+远超无风险利率，是中长期资金的"压舱石"配置首选。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Section 1: Sector Overview -->
+<div class="section">
+  <div class="section-title">一、银行板块概况</div>
+
+  <div class="metric-row">
+    <div class="metric-badge"><div class="label">板块PB</div><div class="value">0.66x</div></div>
+    <div class="metric-badge"><div class="label">PB历史分位</div><div class="value red">0.95%</div></div>
+    <div class="metric-badge"><div class="label">板块PE_TTM</div><div class="value">6.91x</div></div>
+    <div class="metric-badge"><div class="label">PE历史分位</div><div class="value">12.89%</div></div>
+    <div class="metric-badge"><div class="label">股息率TTM</div><div class="value red">4.40%</div></div>
+    <div class="metric-badge"><div class="label">股息率分位</div><div class="value red">97.29%</div></div>
+  </div>
+
+  <div class="sub-title">1.1 投资逻辑三大支柱</div>
+  <p><b>支柱一：净息差"L型"筑底</b>——2025年商业银行净息差维持1.42%，连续三个季度止跌，结束了此前单边下行。2026Q1六大行净息差均值1.30%，环比仅降0.01pct（2025同期降幅0.14-0.18pct），降幅大幅收窄。负债端存款挂牌利率多轮下调红利持续释放，42家上市银行中37家利息净收入正增长（占比超八成），平均同比+9.52%。工行管理层明确预期2026年利息净收入将同比转正。</p>
+  <p><b>支柱二：高股息 + 低波红利属性</b>——平均股息率4%+，大幅高于无风险利率，吸引险资、社保、中长期资金持续流入。宽基ETF净流出或已暂告段落，市场波动率上升后资金向低波板块再平衡。国有大行分红率维持30%，招行33.9%行业最高。2025年度22家银行公布分红方案，分红率稳中有升。</p>
+  <p><b>支柱三：资产质量企稳</b>——9只成分股不良率均较上年末下降或持平，拨备覆盖率充足（农行292.55%六大行最高）。但需注意：零售信贷风险仍在暴露周期，2025年上市银行零售贷款不良率较上半年+9BP至1.38%，处2020年以来高位，是行业资产质量的最大变量。</p>
+
+  <div class="highlight-blue">
+    <p><b>核心判断：</b>银行板块当前处于"PB/ROE严重错配"的位置——板块ROE_TTM约8.36%，但PB仅0.66x，隐含市场对资产质量和盈利持续性的极度悲观预期。随着息差企稳确认、业绩增速回升、中长期资金持续流入，估值修复空间充足。多家券商预期2026年息差降幅进一步收窄至5-10BP，行业有望迎来"筑底之年"。</p>
+  </div>
+</div>
+
+<!-- Section 2: Full Comparison Table -->
+<div class="section">
+  <div class="section-title">二、9只银行股全景对比表</div>
+  <div style="overflow-x:auto">
+  <table class="data-table">
+    <thead>
+    <tr>
+      <th class="left">证券简称</th>
+      <th>类型</th>
+      <th>总市值(亿)</th>
+      <th>PE_TTM</th>
+      <th>PE分位</th>
+      <th>PB</th>
+      <th>PB分位</th>
+      <th>股息率</th>
+      <th>ROE 5年均</th>
+      <th>2025净利增速</th>
+      <th>26Q1净利增速</th>
+      <th>26Q1净息差</th>
+      <th>不良率</th>
+      <th>1年年化收益</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr><td class="left stock-name">招商银行</td><td>股份行</td><td>9,450</td><td>6.30</td><td>16.6%</td><td>0.84</td><td class="red">1.0%</td><td class="red">5.38%</td><td class="red">15.63%</td><td>+1.21%</td><td>+1.52%</td><td class="red">1.83%</td><td>~1.0%</td><td class="green">-2.75%</td></tr>
+    <tr><td class="left stock-name">工商银行</td><td>国有大行</td><td>25,804</td><td>6.95</td><td>61.0%</td><td>0.65</td><td>17.8%</td><td>4.29%</td><td>10.71%</td><td>+0.74%</td><td class="red">+3.31%</td><td>1.29%</td><td>1.31%</td><td>7.99%</td></tr>
+    <tr><td class="left stock-name">农业银行</td><td>国有大行</td><td>23,099</td><td>7.93</td><td>88.4%</td><td>0.83</td><td>41.4%</td><td>3.78%</td><td>10.88%</td><td>+3.18%</td><td class="red">+4.52%</td><td>~1.26%</td><td class="green">1.27%</td><td class="red">14.54%</td></tr>
+    <tr><td class="left stock-name">中国银行</td><td>国有大行</td><td>18,656</td><td>7.61</td><td>70.0%</td><td>0.68</td><td>30.7%</td><td>3.91%</td><td>10.13%</td><td>+2.18%</td><td class="red">+4.17%</td><td>~1.26%</td><td>1.23%</td><td class="red">11.46%</td></tr>
+    <tr><td class="left stock-name">交通银行</td><td>国有大行</td><td>5,938</td><td>6.16</td><td>50.7%</td><td>0.51</td><td>18.7%</td><td>4.83%</td><td>9.65%</td><td>+2.18%</td><td class="red">+3.11%</td><td>1.23%</td><td>~1.3%</td><td>8.62%</td></tr>
+    <tr><td class="left stock-name">邮储银行</td><td>国有大行</td><td>5,969</td><td>6.79</td><td>59.0%</td><td>0.58</td><td>4.5%</td><td>4.39%</td><td>10.62%</td><td>+1.07%</td><td>+1.90%</td><td class="red">1.65%</td><td class="green">0.95%</td><td>3.15%</td></tr>
+    <tr><td class="left stock-name">兴业银行</td><td>股份行</td><td>3,693</td><td>4.82</td><td>20.6%</td><td class="red">0.45</td><td>1.1%</td><td class="red">6.11%</td><td>11.47%</td><td>+0.34%</td><td>+0.15%</td><td>下降</td><td>1.26%</td><td>0.28%</td></tr>
+    <tr><td class="left stock-name">平安银行</td><td>股份行</td><td>2,107</td><td>4.89</td><td class="red">5.5%</td><td class="red">0.45</td><td>0.3%</td><td>5.49%</td><td>10.91%</td><td class="green">-4.21%</td><td class="red">+3.03%</td><td>1.79%</td><td class="green">1.05%</td><td class="green">-10.35%</td></tr>
+    <tr><td class="left stock-name">浦发银行</td><td>股份行</td><td>2,981</td><td>6.01</td><td>32.7%</td><td class="red">0.40</td><td>8.2%</td><td>4.69%</td><td>7.00%</td><td class="red">+10.52%</td><td>+1.49%</td><td>转正</td><td>1.26%</td><td>1.17%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:12px;color:#888;margin-top:8px">注：红色=该指标中表现最优/突出者；绿色=表现较弱/需关注者。数据来源：Excel财务数据（2021-2025年报）+ 实时行情（2026-08-10收盘）+ 2026Q1季报。净息差和不良率为2025年报/2026Q1数据。</p>
+</div>
+
+<!-- Section 3: Charts -->
+<div class="section">
+  <div class="section-title">三、可视化图表分析</div>
+
+  <div class="chart-title">图1：9只银行股总市值对比（亿元）</div>
+  <div class="chart-box" id="chart-mktcap"></div>
+
+  <div class="chart-row">
+    <div>
+      <div class="chart-title">图2：PE_TTM 与历史分位</div>
+      <div class="chart-box small" id="chart-pe"></div>
+    </div>
+    <div>
+      <div class="chart-title">图3：PB 与历史分位</div>
+      <div class="chart-box small" id="chart-pb"></div>
+    </div>
+  </div>
+
+  <div class="chart-title">图4：股息率TTM对比（%）</div>
+  <div class="chart-box small" id="chart-dividend"></div>
+
+  <div class="chart-title">图5：ROE五年趋势（2021-2025，%）</div>
+  <div class="chart-box" id="chart-roe"></div>
+
+  <div class="chart-title">图6：2025年报 vs 2026Q1 归母净利润增速（%）</div>
+  <div class="chart-box" id="chart-profit-growth"></div>
+
+  <div class="chart-row">
+    <div>
+      <div class="chart-title">图7：2026Q1净息差对比（%）</div>
+      <div class="chart-box small" id="chart-nim"></div>
+    </div>
+    <div>
+      <div class="chart-title">图8：不良贷款率对比（%）</div>
+      <div class="chart-box small" id="chart-npl"></div>
+    </div>
+  </div>
+
+  <div class="chart-title">图9：年化收益率对比（1年/3年，%）</div>
+  <div class="chart-box" id="chart-returns"></div>
+
+  <div class="chart-title">图10：综合财务指标雷达图</div>
+  <div class="chart-box" id="chart-radar"></div>
+</div>
+
+<!-- Section 4: Individual Bank Analysis -->
+<div class="section">
+  <div class="section-title">四、个股深度分析</div>
+
+  <div class="sub-title">A. 国有大行（5只）：规模优势 + 低估值 + 稳定分红</div>
+
+  <div class="bank-card">
+    <h3>工商银行 <span class="tag state">国有大行</span></h3>
+    <div class="metrics">
+      <div class="metric"><div class="ml">总市值</div><div class="mv">25,804亿</div></div>
+      <div class="metric"><div class="ml">PB / PE</div><div class="mv">0.65 / 6.95</div></div>
+      <div class="metric"><div class="ml">股息率</div><div class="mv red">4.29%</div></div>
+      <div class="metric"><div class="ml">ROE 5年均</div><div class="mv">10.71%</div></div>
+      <div class="metric"><div class="ml">2025净利增速</div><div class="mv">+0.74%</div></div>
+      <div class="metric"><div class="ml">26Q1净利增速</div><div class="mv red">+3.31%</div></div>
+      <div class="metric"><div class="ml">26Q1营收增速</div><div class="mv red">+8.27%</div></div>
+      <div class="metric"><div class="ml">不良率</div><div class="mv">1.31%</div></div>
+    </div>
+    <p><b>定位：</b>全球资产规模最大银行，"宇宙行"。员工40.98万人，控股股东为汇金（34.79%）。主营公司和个人金融、资金业务、投资银行等全牌照经营。</p>
+    <p><b>投资逻辑：</b>2026Q1营收同比+8.27%（2025全年增速为正但净利仅+0.74%），息差企稳后利息净收入转正，管理层明确预期2026年利息净收入同比转正。预计2025年度现金分红1106亿元，分红率30%+。制造业贷款余额突破5万亿元，科技贷款持续加力。PB 0.65x处于历史后18%分位，安全边际充分。</p>
+    <div class="essence"><b>一句话本质：</b>规模最大的"压舱石"——盈利拐点确认 + 分红1106亿 + 低估值修复，是银行板块Beta属性最稳的配置选择。</div>
+  </div>
+
+  <div class="bank-card">
+    <h3>农业银行 <span class="tag state">国有大行</span></h3>
+    <div class="metrics">
+      <div class="metric"><div class="ml">总市值</div><div class="mv">23,099亿</div></div>
+      <div class="metric"><div class="ml">PB / PE</div><div class="mv">0.83 / 7.93</div></div>
+      <div class="metric"><div class="ml">股息率</div><div class="mv">3.78%</div></div>
+      <div class="metric"><div class="ml">ROE 5年均</div><div class="mv">10.88%</div></div>
+      <div class="metric"><div class="ml">2025净利增速</div><div class="mv">+3.18%</div></div>
+      <div class="metric"><div class="ml">26Q1净利增速</div><div class="mv red">+4.52%</div></div>
+      <div class="metric"><div class="ml">不良率</div><div class="mv green">1.27%</div></div>
+      <div class="metric"><div class="ml">拨备覆盖</div><div class="mv red">292.55%</div></div>
+    </div>
+    <p><b>定位：</b>县域金融龙头，员工45.78万人（9只中最多），控股股东汇金（40.14%）。深耕"三农"和小微，网点覆盖最广。</p>
+    <p><b>投资逻辑：</b>2025全年净利+3.18%、26Q1+4.52%，增速在国有大行中领跑。拨备覆盖率292.55%六大行最高，安全垫最厚。不良率1.27%持续下降。1年年化收益14.54%为9只中最高，市场已认可其基本面改善。PB 0.83x相对偏高（历史41%分位），但对应的是更强的资产质量和盈利能力。</p>
+    <div class="essence"><b>一句话本质：</b>国有大行中增速最快 + 拨备最厚 + 资产质量最优，是国有行中基本面改善最确定的标的。</div>
+  </div>
+
+  <div class="bank-card">
+    <h3>中国银行 <span class="tag state">国有大行</span></h3>
+    <div class="metrics">
+      <div class="metric"><div class="ml">总市值</div><div class="mv">18,656亿</div></div>
+      <div class="metric"><div class="ml">PB / PE</div><div class="mv">0.68 / 7.61</div></div>
+      <div class="metric"><div class="ml">股息率</div><div class="mv">3.91%</div></div>
+      <div class="metric"><div class="ml">ROE 5年均</div><div class="mv">10.13%</div></div>
+      <div class="metric"><div class="ml">2025净利增速</div><div class="mv">+2.18%</div></div>
+      <div class="metric"><div class="ml">26Q1净利增速</div><div class="mv red">+4.17%</div></div>
+      <div class="metric"><div class="ml">不良率</div><div class="mv">1.23%</div></div>
+      <div class="metric"><div class="ml">1年收益</div><div class="mv red">11.46%</div></div>
+    </div>
+    <p><b>定位：</b>国际化程度最高的国有大行，控股股东汇金（59.15%）。主营商业银行、投资银行、证券、保险、基金、飞机租赁等综合金融。员工31.37万人。</p>
+    <p><b>投资逻辑：</b>2026Q1归母净利+4.17%，增速在国有大行中仅次于农行。1年年化收益11.46%，市场表现强劲。中行副行长表示2025下半年定期存款到期规模增多但大部分仍以存款形式留存，预计2026年影响有限。为17.18万家企业提供4.82万亿科技贷款支持。PB 0.68x处于历史后31%分位，修复空间中等。</p>
+    <div class="essence"><b>一句话本质：</b>国际化特色 + Q1增速回升至4%+ + 综合金融全牌照，是国有行中弹性与稳健兼具的标的。</div>
+  </div>
+
+  <div class="bank-card">
+    <h3>交通银行 <span class="tag state">国有大行</span></h3>
+    <div class="metrics">
+      <div class="metric"><div class="ml">总市值</div><div class="mv">5,938亿</div></div>
+      <div class="metric"><div class="ml">PB / PE</div><div class="mv">0.51 / 6.16</div></div>
+      <div class="metric"><div class="ml">股息率</div><div class="mv red">4.83%</div></div>
+      <div class="metric"><div class="ml">ROE 5年均</div><div class="mv">9.65%</div></div>
+      <div class="metric"><div class="ml">2025净利增速</div><div class="mv">+2.18%</div></div>
+      <div class="metric"><div class="ml">26Q1净利增速</div><div class="mv red">+3.11%</div></div>
+      <div class="metric"><div class="ml">26Q1净息差</div><div class="mv green">1.23%</div></div>
+      <div class="metric"><div class="ml">1年收益</div><div class="mv">8.62%</div></div>
+    </div>
+    <p><b>定位：</b>国有大行中体量最小，控股股东财政部（35.01%）。员工9.79万人。"十四五"累计分红1239亿元，分红率连续多年30%+。</p>
+    <p><b>投资逻辑：</b>PB 0.51x是国有大行中最低之一，估值修复弹性更大。股息率4.83%国有行中最高。2026Q1净利+3.11%，增速回升明显。但净息差1.23%为9只中最低，息差仍存在小幅"倒挂"（与不良率比较），是基本面需改善的短板。</p>
+    <div class="essence"><b>一句话本质：</b>国有行中PB最低 + 股息率最高 + 分红历史最长，是纯低估值高股息策略的优选。</div>
+  </div>
+
+  <div class="bank-card">
+    <h3>邮储银行 <span class="tag state">国有大行</span></h3>
+    <div class="metrics">
+      <div class="metric"><div class="ml">总市值</div><div class="mv">5,969亿</div></div>
+      <div class="metric"><div class="ml">PB / PE</div><div class="mv">0.58 / 6.79</div></div>
+      <div class="metric"><div class="ml">股息率</div><div class="mv">4.39%</div></div>
+      <div class="metric"><div class="ml">ROE 5年均</div><div class="mv">10.62%</div></div>
+      <div class="metric"><div class="ml">26Q1净利增速</div><div class="mv">+1.90%</div></div>
+      <div class="metric"><div class="ml">26Q1净息差</div><div class="mv red">1.65%</div></div>
+      <div class="metric"><div class="ml">不良率</div><div class="mv green">0.95%</div></div>
+      <div class="metric"><div class="ml">存款付息率</div><div class="mv red">0.99%</div></div>
+    </div>
+    <p><b>定位：</b>网点下沉最深的大行，控股股东中国邮政（51.93%）。员工18.23万人。依托邮政集团渠道优势，零售存款基础稳固。</p>
+    <p><b>投资逻辑：</b>净息差1.65%六大行最高，存款付息率0.99%全行业极低水平，负债端护城河突出。不良率0.95%全行业最低，资产质量最优。行长明确表示"存款来源稳定，存款付息率在上市银行中很低"。PB 0.58x、PB分位仅4.5%（历史极低位），是"高质量+低估值"的最佳结合。26Q1净利增速+1.90%略偏弱，但基本面质量优异。</p>
+    <div class="essence"><b>一句话本质：</b>净息差最高 + 不良率最低 + 负债成本最优 + PB历史极低位，是"质优价廉"的银行股首选。</div>
+  </div>
+
+  <div class="sub-title">B. 股份制银行（4只）：差异化竞争 + 高股息 + 弹性修复</div>
+
+  <div class="bank-card">
+    <h3>招商银行 <span class="tag joint">股份行</span></h3>
+    <div class="metrics">
+      <div class="metric"><div class="ml">总市值</div><div class="mv">9,450亿</div></div>
+      <div class="metric"><div class="ml">PB / PE</div><div class="mv red">0.84 / 6.30</div></div>
+      <div class="metric"><div class="ml">股息率</div><div class="mv red">5.38%</div></div>
+      <div class="metric"><div class="ml">ROE 5年均</div><div class="mv red">15.63%</div></div>
+      <div class="metric"><div class="ml">26Q1净利增速</div><div class="mv">+1.52%</div></div>
+      <div class="metric"><div class="ml">26Q1净息差</div><div class="mv red">1.83%</div></div>
+      <div class="metric"><div class="ml">分红率</div><div class="mv red">33.9%</div></div>
+      <div class="metric"><div class="ml">中收占比</div><div class="mv red">22.3%</div></div>
+    </div>
+    <p><b>定位：</b>"零售之王"，无控股股东（股权最分散、最市场化）。员工12.16万人。负债成本率1.07%行业最低，中收占比22.3%行业第一。2025年财富管理手续费+25.42%、代销基金+55.11%。</p>
+    <p><b>投资逻辑：</b>ROE 5年均15.63%、ROE_TTM 11.76%，两项均居9只之首且远超同业。净息差1.83%居股份行前列。分红率33.9%行业最高。PB 0.84x为9只最高（但PB分位仅1.0%，处于自身历史极低位），市场给予"龙头溢价"反映其护城河。26Q1增速偏低（+1.52%），管理层对息差判断偏保守，但中收回暖+财富管理复苏是第二增长曲线。3年年化收益11.01%，长期回报优异。</p>
+    <div class="essence"><b>一句话本质：</b>银行板块绝对的"价值锚"——ROE最高 + 负债成本最低 + 分红率最高 + 财富管理护城河，是中长期配置的首选。</div>
+  </div>
+
+  <div class="bank-card">
+    <h3>兴业银行 <span class="tag joint">股份行</span></h3>
+    <div class="metrics">
+      <div class="metric"><div class="ml">总市值</div><div class="mv">3,693亿</div></div>
+      <div class="metric"><div class="ml">PB / PE</div><div class="mv red">0.45 / 4.82</div></div>
+      <div class="metric"><div class="ml">股息率</div><div class="mv red">6.11%</div></div>
+      <div class="metric"><div class="ml">ROE 5年均</div><div class="mv">11.47%</div></div>
+      <div class="metric"><div class="ml">2025净利增速</div><div class="mv">+0.34%</div></div>
+      <div class="metric"><div class="ml">26Q1净利增速</div><div class="mv green">+0.15%</div></div>
+      <div class="metric"><div class="ml">不良率</div><div class="mv green">1.26%</div></div>
+      <div class="metric"><div class="ml">PB分位</div><div class="mv red">1.1%</div></div>
+    </div>
+    <p><b>定位：</b>"同业之王"，无控股股东。员工6.90万人。以同业业务、投行、银银平台为特色，同业合作网络覆盖广泛。</p>
+    <p><b>投资逻辑：</b>股息率6.11%为9只最高，PB 0.45x仅高于平安（历史分位1.1%），估值修复弹性巨大。存款付息率1.44%（同比-35BP），负债成本改善明显。但2025净利+0.34%、26Q1仅+0.15%，增速为9只最低，息差环比下降0.09pct，基本面改善偏弱。不良率1.26%环比+0.01pct，边际略升。PE仅4.82x为9只最低，极低估值反映市场对其增长前景的谨慎。</p>
+    <div class="essence"><b>一句话本质：</b>股息率最高 + PE/PB最低 + 但增速最弱，是"极致低估值+高分红"策略的标的，需等待基本面拐点确认。</div>
+  </div>
+
+  <div class="bank-card">
+    <h3>平安银行 <span class="tag joint">股份行</span></h3>
+    <div class="metrics">
+      <div class="metric"><div class="ml">总市值</div><div class="mv">2,107亿</div></div>
+      <div class="metric"><div class="ml">PB / PE</div><div class="mv red">0.45 / 4.89</div></div>
+      <div class="metric"><div class="ml">股息率</div><div class="mv red">5.49%</div></div>
+      <div class="metric"><div class="ml">ROE 5年均</div><div class="mv">10.91%</div></div>
+      <div class="metric"><div class="ml">2025净利增速</div><div class="mv green">-4.21%</div></div>
+      <div class="metric"><div class="ml">26Q1净利增速</div><div class="mv red">+3.03%</div></div>
+      <div class="metric"><div class="ml">26Q1营收增速</div><div class="mv red">+4.65%</div></div>
+      <div class="metric"><div class="ml">不良率</div><div class="mv green">1.05%</div></div>
+    </div>
+    <p><b>定位：</b>"零售银行"特色，控股股东中国平安（57.96%），银保协同优势突出。员工4.17万人（9只中最少，人均产出高）。2025年分红115.66亿元。</p>
+    <p><b>投资逻辑：</b>2025年营收-10.4%、净利-4.21%为9只唯一下降者，但2026Q1扭转连续两年"双降"颓势：营收+4.65%、净利+3.03%，为近三年首次回正。息差1.79%（2025年同比仅降9BP，降幅放缓），计息负债付息率1.45%（同比-39BP），负债端改善显著。不良率1.05%较上年末-0.01pct，资产质量边际改善。PB 0.45x历史分位仅0.3%，PE分位5.5%，估值处于自身历史极低位。1年年化收益-10.35%为9只最差，但恰恰说明当前位置是"困境反转"的起点。</p>
+    <div class="essence"><b>一句话本质：</b>2025唯一负增长 → 26Q1率先反转 + 负债成本大幅改善 + 估值历史极低位，是"困境反转"博弈的首选标的。</div>
+  </div>
+
+  <div class="bank-card">
+    <h3>浦发银行 <span class="tag joint">股份行</span></h3>
+    <div class="metrics">
+      <div class="metric"><div class="ml">总市值</div><div class="mv">2,981亿</div></div>
+      <div class="metric"><div class="ml">PB / PE</div><div class="mv red">0.40 / 6.01</div></div>
+      <div class="metric"><div class="ml">股息率</div><div class="mv">4.69%</div></div>
+      <div class="metric"><div class="ml">ROE 5年均</div><div class="mv green">7.00%</div></div>
+      <div class="metric"><div class="ml">2025净利增速</div><div class="mv red">+10.52%</div></div>
+      <div class="metric"><div class="ml">26Q1净利增速</div><div class="mv">+1.49%</div></div>
+      <div class="metric"><div class="ml">不良率</div><div class="mv">1.26%</div></div>
+      <div class="metric"><div class="ml">ROE_TTM</div><div class="mv green">6.03%</div></div>
+    </div>
+    <p><b>定位：</b>无控股股东。员工6.22万人。2025年业绩快报中明确提及"净息差实现趋势性企稳"，是股份行中利润增速最高者。</p>
+    <p><b>投资逻辑：</b>2025全年归母净利+10.52%为9只中最高，主因信用成本下行+息差企稳。不良率1.26%较上年末-0.10pct（降幅最大），Q1已实现净息差与不良率"顺差"（由倒挂转正差）。但ROE 5年均7.00%、ROE_TTM 6.03%均为9只最低，盈利能力偏弱。PB 0.40x为9只最低（"最破净"），估值修复空间最大但需基本面持续验证。26Q1净利增速回落至+1.49%，高增长持续性待观察。</p>
+    <div class="essence"><b>一句话本质：</b>2025增速最高 + 不良率改善最大 + 但ROE最低 + PB"最破净"，是高弹性博弈型标的，需关注增长持续性。</div>
+  </div>
+</div>
+
+<!-- Section 5: Investment Ranking -->
+<div class="section">
+  <div class="section-title">五、投资排序与配置建议</div>
+
+  <div class="sub-title">按投资目的分层</div>
+
+  <div class="tier tier-1">
+    <h3>第一层：中长期配置首选（质量+估值最优） <span class="tier-label">TIER 1</span></h3>
+    <p><b>招商银行（600036）</b>—— ROE 15.63%行业第一、PB 0.84x（自身历史1.0%分位）、分红率33.9%最高、股息率5.38%、负债成本率1.07%最低、中收占比22.3%最高。财富管理复苏是第二增长曲线，25年财富管理手续费+25.42%。适合追求"质优+稳健+高分红"的中长期资金。</p>
+    <p><b>邮储银行（601658）</b>—— 净息差1.65%六大行最高、不良率0.95%全行业最低、存款付息率0.99%极低、PB 0.58x历史4.5%分位。"质优价廉"的最佳结合，适合追求"低风险+低估值"的防御型配置。</p>
+  </div>
+
+  <div class="tier tier-2">
+    <h3>第二层：低估值修复稳健型（国有大行压舱石） <span class="tier-label">TIER 2</span></h3>
+    <p><b>工商银行（601398）</b>—— 规模最大+26Q1营收+8.27%+分红1106亿+PB 0.65x，银行板块Beta属性最稳。适合大资金配置，流动性最好。</p>
+    <p><b>农业银行（601288）</b>—— 国有行增速最快（26Q1+4.52%）+拨备292.55%最高+不良率持续下降+1年收益14.54%最高。基本面改善确定性最强。</p>
+    <p><b>中国银行（601988）</b>—— 国际化特色+26Q1+4.17%增速回升+综合金融全牌照+PB 0.68x。兼具弹性与稳健。</p>
+  </div>
+
+  <div class="tier tier-3">
+    <h3>第三层：极致低估值 + 高股息防御型 <span class="tier-label">TIER 3</span></h3>
+    <p><b>交通银行（601328）</b>—— PB 0.51x国有行最低、股息率4.83%国有行最高、"十四五"累计分红1239亿。纯低估值高股息策略优选，但息差1.23%最低需关注。</p>
+    <p><b>兴业银行（601166）</b>—— 股息率6.11%最高、PE 4.82x最低、PB 0.45x历史1.1%分位。极致低估值策略标的，但增速最弱（26Q1+0.15%），需等待基本面拐点。</p>
+  </div>
+
+  <div class="tier tier-4">
+    <h3>第四层：弹性博弈型（困境反转/高弹性） <span class="tier-label">TIER 4</span></h3>
+    <p><b>平安银行（000001）</b>—— 2025唯一负增长→26Q1率先反转（营收+4.65%、净利+3.03%）+负债成本-39BP大幅改善+不良率下降+PB/PE历史极低位。困境反转博弈首选，银保协同优势待释放。</p>
+    <p><b>浦发银行（600000）</b>—— 2025净利+10.52%最高+不良率改善最大（-10BP）+息差由倒挂转正+PB 0.40x"最破净"。高弹性博弈型，但ROE最低（6.03%），增长持续性待验证。</p>
+  </div>
+
+  <div class="sub-title">按投资目的的首选</div>
+  <table class="data-table">
+    <thead><tr><th class="left">投资目的</th><th>首选标的</th><th>核心理由</th></tr></thead>
+    <tbody>
+      <tr><td class="left">中长期价值配置</td><td class="stock-name">招商银行</td><td>ROE最高+分红率最高+负债护城河+财富管理复苏</td></tr>
+      <tr><td class="left">低估值防御</td><td class="stock-name">邮储银行</td><td>息差最高+不良最低+PB历史极低位+负债成本最优</td></tr>
+      <tr><td class="left">高股息收息</td><td class="stock-name">兴业银行 / 交通银行</td><td>股息率6.11%/4.83%+PB极低+分红率稳定</td></tr>
+      <tr><td class="left">国有大行Beta</td><td class="stock-name">工商银行 / 农业银行</td><td>规模最大/增速最快+分红稳定30%+流动性好</td></tr>
+      <tr><td class="left">困境反转博弈</td><td class="stock-name">平安银行</td><td>26Q1率先反转+负债改善+估值极低位</td></tr>
+      <tr><td class="left">高弹性博弈</td><td class="stock-name">浦发银行</td><td>2025增速最高+息差转正+PB"最破净"</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Section 6: Risk Warning -->
+<div class="section">
+  <div class="section-title">六、风险提示</div>
+  <div class="risk-box">
+    <p><b>1. 宏观经济弱复苏风险：</b>信贷有效需求不足制约规模增长，经济基本面改善偏慢可能延缓息差企稳节奏。</p>
+    <p><b>2. 零售资产质量风险：</b>零售贷款不良率仍处上行周期（2025年+9BP至1.38%，2020年以来高位），经营贷、消费贷、信用卡承压，是行业资产质量最大变量，需等待居民收入预期实质改善。</p>
+    <p><b>3. 息差改善不及预期风险：</b>若LPR继续下调将压制资产端收益率，息差改善持续性存疑。招行管理层对息差判断偏保守，存款定期化趋势反复可能制约负债成本下降空间。</p>
+    <p><b>4. 房地产风险持续暴露：</b>2025年上市银行对公房地产不良率升至4.37%，部分房企出现债务展期风险，风险出清仍在进行中。</p>
+    <p><b>5. 再融资摊薄风险：</b>部分银行存在核心一级资本补充压力，若通过定增/可转债融资可能摊薄每股收益和股息率。</p>
+    <p><b>6. 中收增长持续性不确定：</b>资本市场波动影响财富管理收入，非息收入高基数下存在增长压力。</p>
+    <p><b>7. 债市波动影响其他非息收入：</b>2026年债市若维持震荡，金市业务收入不确定性较大，可能拖累营收改善幅度。</p>
+    <p><b>8. 个股特定风险：</b>平安银行连续两年营收/净利"双降"后的反转持续性待验证；浦发银行ROE最低（6.03%），高增长可能难以持续；兴业银行息差环比下降、不良率边际上升。</p>
+  </div>
+</div>
+
+<!-- Disclaimer -->
+<div class="disclaimer">
+  <b>免责声明：</b>本报告基于公开数据（Excel财务数据、2026-08-10实时行情、2025年报和2026Q1季报、券商研报）进行量化分析和定性总结，仅供参考，不构成任何投资建议。市场有风险，投资需谨慎。报告中涉及的个股分析和投资排序均基于截至2026年8月10日的数据，后续可能因市场变化而失效。数据来源包括但不限于：中证A500成分股Excel文件、腾讯自选股结构化数据、证券时报/新浪财经/中信建投等公开研报。
+</div>
+
+<div class="footer">
+  中证A500银行板块投研分析报告 | 生成日期：2026-08-10 | 数据截至：2026-08-10收盘
+</div>
+
+</div>
+
+<script>
+// Common chart config
+var fontFamily = 'Microsoft YaHei, sans-serif';
+var bankColors = ['#2c5f8a','#1a5276','#2980b9','#5dade2','#85c1e9','#c0392b','#e74c3c','#f39c12','#e67e22'];
+
+var bankNames = ['工商银行','农业银行','中国银行','交通银行','邮储银行','招商银行','兴业银行','平安银行','浦发银行'];
+var bankShort = ['工行','农行','中行','交行','邮储','招行','兴业','平安','浦发'];
+
+// Chart 1: Market Cap
+var chart1 = echarts.init(document.getElementById('chart-mktcap'));
+chart1.setOption({
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+  grid:{left:'8%',right:'5%',top:'10%',bottom:'10%'},
+  xAxis:{type:'category',data:bankShort,axisLabel:{fontSize:12,fontFamily:fontFamily}},
+  yAxis:{type:'value',name:'亿元',axisLabel:{fontSize:11}},
+  series:[{
+    type:'bar',data:[25804,23099,18656,5938,5969,9450,3693,2107,2981],
+    itemStyle:{
+      color:function(p){
+        var colors=['#1a3a5c','#1a5276','#2980b9','#5dade2','#85c1e9','#c0392b','#e74c3c','#f39c12','#e67e22'];
+        return colors[p.dataIndex];
+      },
+      borderRadius:[4,4,0,0]
+    },
+    label:{show:true,position:'top',fontSize:11,formatter:'{c}亿'}
+  }]
+});
+
+// Chart 2: PE
+var chart2 = echarts.init(document.getElementById('chart-pe'));
+chart2.setOption({
+  tooltip:{trigger:'axis'},
+  legend:{data:['PE_TTM','PE历史分位(%)'],top:'3%'},
+  grid:{left:'10%',right:'8%',top:'18%',bottom:'12%'},
+  xAxis:{type:'category',data:bankShort,axisLabel:{fontSize:11}},
+  yAxis:[
+    {type:'value',name:'PE',position:'left'},
+    {type:'value',name:'分位(%)',position:'right',max:100}
+  ],
+  series:[
+    {name:'PE_TTM',type:'bar',data:[6.95,7.93,7.61,6.16,6.79,6.30,4.82,4.89,6.01],itemStyle:{color:'#2c5f8a',borderRadius:[4,4,0,0]},label:{show:true,position:'top',fontSize:10}},
+    {name:'PE历史分位(%)',type:'line',yAxisIndex:1,data:[60.96,88.37,70.00,50.71,59.00,16.60,20.55,5.50,32.74],itemStyle:{color:'#e74c3c'},lineStyle:{width:2},symbol:'circle',symbolSize:8,label:{show:true,fontSize:9}}
+  ]
+});
+
+// Chart 3: PB
+var chart3 = echarts.init(document.getElementById('chart-pb'));
+chart3.setOption({
+  tooltip:{trigger:'axis'},
+  legend:{data:['PB','PB历史分位(%)'],top:'3%'},
+  grid:{left:'10%',right:'8%',top:'18%',bottom:'12%'},
+  xAxis:{type:'category',data:bankShort,axisLabel:{fontSize:11}},
+  yAxis:[
+    {type:'value',name:'PB',position:'left',max:1.0},
+    {type:'value',name:'分位(%)',position:'right',max:50}
+  ],
+  series:[
+    {name:'PB',type:'bar',data:[0.65,0.83,0.68,0.51,0.58,0.84,0.45,0.45,0.40],itemStyle:{color:'#1a5276',borderRadius:[4,4,0,0]},label:{show:true,position:'top',fontSize:10}},
+    {name:'PB历史分位(%)',type:'line',yAxisIndex:1,data:[17.75,41.37,30.71,18.72,4.50,1.01,1.05,0.32,8.20],itemStyle:{color:'#e74c3c'},lineStyle:{width:2},symbol:'circle',symbolSize:8,label:{show:true,fontSize:9}}
+  ]
+});
+
+// Chart 4: Dividend Yield
+var chart4 = echarts.init(document.getElementById('chart-dividend'));
+chart4.setOption({
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:function(p){return p[0].name+'<br/>股息率: '+p[0].value+'%'}},
+  grid:{left:'8%',right:'5%',top:'10%',bottom:'10%'},
+  xAxis:{type:'category',data:bankShort,axisLabel:{fontSize:11}},
+  yAxis:{type:'value',name:'%',axisLabel:{formatter:'{value}%'}},
+  series:[{
+    type:'bar',
+    data:[4.29,3.78,3.91,4.83,4.39,5.38,6.11,5.49,4.69],
+    itemStyle:{
+      color:function(p){
+        var v=p.value;
+        if(v>=5.5) return '#c0392b';
+        if(v>=4.5) return '#e67e22';
+        if(v>=4.0) return '#2c5f8a';
+        return '#5dade2';
+      },
+      borderRadius:[4,4,0,0]
+    },
+    label:{show:true,position:'top',fontSize:11,formatter:'{c}%'},
+    markLine:{data:[{type:'average',name:'均值'}],lineStyle:{color:'#999'},label:{formatter:'均值{c}%'}}
+  }]
+});
+
+// Chart 5: ROE 5-Year Trend
+var chart5 = echarts.init(document.getElementById('chart-roe'));
+chart5.setOption({
+  tooltip:{trigger:'axis'},
+  legend:{data:bankShort,top:'3%',type:'scroll',pageButtonItemGap:2},
+  grid:{left:'8%',right:'5%',top:'18%',bottom:'10%'},
+  xAxis:{type:'category',data:['2021','2022','2023','2024','2025'],axisLabel:{fontSize:12}},
+  yAxis:{type:'value',name:'%',axisLabel:{formatter:'{value}%'}},
+  series:[
+    {name:'工行',type:'line',data:[12.15,11.43,10.66,9.88,9.45],itemStyle:{color:'#1a3a5c'},symbol:'circle',symbolSize:6},
+    {name:'农行',type:'line',data:[11.57,11.28,10.91,10.46,10.16],itemStyle:{color:'#27ae60'},symbol:'circle',symbolSize:6},
+    {name:'中行',type:'line',data:[11.28,10.81,10.12,9.50,8.94],itemStyle:{color:'#2980b9'},symbol:'circle',symbolSize:6},
+    {name:'交行',type:'line',data:[10.76,10.35,9.68,9.08,8.38],itemStyle:{color:'#5dade2'},symbol:'circle',symbolSize:6},
+    {name:'邮储',type:'line',data:[11.86,11.89,10.85,9.84,8.67],itemStyle:{color:'#85c1e9'},symbol:'circle',symbolSize:6},
+    {name:'招行',type:'line',data:[16.96,17.06,16.22,14.49,13.44],itemStyle:{color:'#c0392b'},symbol:'circle',symbolSize:7,lineStyle:{width:3}},
+    {name:'兴业',type:'line',data:[13.94,13.85,10.54,9.89,9.15],itemStyle:{color:'#e74c3c'},symbol:'circle',symbolSize:6},
+    {name:'平安',type:'line',data:[10.85,12.36,11.38,10.80,9.15],itemStyle:{color:'#f39c12'},symbol:'circle',symbolSize:6},
+    {name:'浦发',type:'line',data:[8.75,7.98,5.21,6.28,6.76],itemStyle:{color:'#e67e22'},symbol:'circle',symbolSize:6}
+  ]
+});
+
+// Chart 6: Profit Growth 2025 vs Q1 2026
+var chart6 = echarts.init(document.getElementById('chart-profit-growth'));
+chart6.setOption({
+  tooltip:{trigger:'axis'},
+  legend:{data:['2025全年归母净利增速','2026Q1归母净利增速'],top:'3%'},
+  grid:{left:'8%',right:'5%',top:'18%',bottom:'10%'},
+  xAxis:{type:'category',data:bankShort,axisLabel:{fontSize:11}},
+  yAxis:{type:'value',name:'%',axisLabel:{formatter:'{value}%'}},
+  series:[
+    {name:'2025全年归母净利增速',type:'bar',data:[0.74,3.18,2.18,2.18,1.07,1.21,0.34,-4.21,10.52],itemStyle:{color:'#2c5f8a',borderRadius:[4,4,0,0]},label:{show:true,position:'top',fontSize:10,formatter:'{c}%'}},
+    {name:'2026Q1归母净利增速',type:'bar',data:[3.31,4.52,4.17,3.11,1.90,1.52,0.15,3.03,1.49],itemStyle:{color:'#e74c3c',borderRadius:[4,4,0,0]},label:{show:true,position:'top',fontSize:10,formatter:'{c}%'}}
+  ]
+});
+
+// Chart 7: NIM
+var chart7 = echarts.init(document.getElementById('chart-nim'));
+chart7.setOption({
+  tooltip:{trigger:'axis',formatter:function(p){return p[0].name+'<br/>净息差: '+p[0].value+'%'}},
+  grid:{left:'10%',right:'5%',top:'10%',bottom:'10%'},
+  xAxis:{type:'category',data:bankShort,axisLabel:{fontSize:11}},
+  yAxis:{type:'value',name:'%',min:1.0,max:2.0,axisLabel:{formatter:'{value}%'}},
+  series:[{
+    type:'bar',
+    data:[1.29,1.26,1.26,1.23,1.65,1.83,null,1.79,null],
+    itemStyle:{
+      color:function(p){
+        var v=p.value;
+        if(v===null) return '#ccc';
+        if(v>=1.7) return '#27ae60';
+        if(v>=1.5) return '#2ecc71';
+        if(v>=1.3) return '#2c5f8a';
+        return '#e74c3c';
+      },
+      borderRadius:[4,4,0,0]
+    },
+    label:{show:true,position:'top',fontSize:10,formatter:function(p){return p.value===null?'N/A':p.value+'%'}}
+  }]
+});
+
+// Chart 8: NPL
+var chart8 = echarts.init(document.getElementById('chart-npl'));
+chart8.setOption({
+  tooltip:{trigger:'axis',formatter:function(p){return p[0].name+'<br/>不良率: '+p[0].value+'%'}},
+  grid:{left:'10%',right:'5%',top:'10%',bottom:'10%'},
+  xAxis:{type:'category',data:bankShort,axisLabel:{fontSize:11}},
+  yAxis:{type:'value',name:'%',min:0,max:1.6,axisLabel:{formatter:'{value}%'}},
+  series:[{
+    type:'bar',
+    data:[1.31,1.27,1.23,1.30,0.95,1.00,1.26,1.05,1.26],
+    itemStyle:{
+      color:function(p){
+        var v=p.value;
+        if(v<=1.0) return '#27ae60';
+        if(v<=1.2) return '#2c5f8a';
+        if(v<=1.3) return '#e67e22';
+        return '#c0392b';
+      },
+      borderRadius:[4,4,0,0]
+    },
+    label:{show:true,position:'top',fontSize:10,formatter:'{c}%'}
+  }]
+});
+
+// Chart 9: Annualized Returns
+var chart9 = echarts.init(document.getElementById('chart-returns'));
+chart9.setOption({
+  tooltip:{trigger:'axis'},
+  legend:{data:['1年年化收益','3年年化收益'],top:'3%'},
+  grid:{left:'8%',right:'5%',top:'18%',bottom:'10%'},
+  xAxis:{type:'category',data:bankShort,axisLabel:{fontSize:11}},
+  yAxis:{type:'value',name:'%',axisLabel:{formatter:'{value}%'}},
+  series:[
+    {name:'1年年化收益',type:'bar',data:[7.99,14.54,11.46,8.62,3.15,-2.75,0.28,-10.35,1.17],itemStyle:{color:'#c0392b',borderRadius:[4,4,0,0]},label:{show:true,position:'top',fontSize:9,formatter:'{c}%'}},
+    {name:'3年年化收益',type:'bar',data:[7.49,9.83,7.67,6.04,null,11.01,4.99,4.95,0.36],itemStyle:{color:'#2c5f8a',borderRadius:[4,4,0,0]},label:{show:true,position:'top',fontSize:9,formatter:function(p){return p.value===null?'N/A':p.value+'%'}}}
+  ]
+});
+
+// Chart 10: Radar
+var chart10 = echarts.init(document.getElementById('chart-radar'));
+chart10.setOption({
+  tooltip:{trigger:'item'},
+  legend:{data:['招商银行','邮储银行','农业银行','工商银行','平安银行'],top:'3%',type:'scroll'},
+  radar:{
+    indicator:[
+      {name:'ROE',max:20},
+      {name:'股息率',max:8},
+      {name:'净息差',max:2.5},
+      {name:'资产质量\n(反向)',max:2.0},
+      {name:'PB低估\n(反向)',max:1.5},
+      {name:'利润增速',max:15}
+    ],
+    center:['50%','58%'],
+    radius:'65%',
+    axisName:{fontSize:11,color:'#555'}
+  },
+  series:[{
+    type:'radar',
+    emphasis:{focus:'self'},
+    data:[
+      {name:'招商银行',value:[15.63,5.38,1.83,1.0,0.84,1.52],itemStyle:{color:'#c0392b'},areaStyle:{opacity:0.15}},
+      {name:'邮储银行',value:[10.62,4.39,1.65,0.95,0.58,1.90],itemStyle:{color:'#27ae60'},areaStyle:{opacity:0.1}},
+      {name:'农业银行',value:[10.88,3.78,1.26,1.27,0.83,4.52],itemStyle:{color:'#2980b9'},areaStyle:{opacity:0.1}},
+      {name:'工商银行',value:[10.71,4.29,1.29,1.31,0.65,3.31],itemStyle:{color:'#1a3a5c'},areaStyle:{opacity:0.08}},
+      {name:'平安银行',value:[10.91,5.49,1.79,1.05,0.45,3.03],itemStyle:{color:'#f39c12'},areaStyle:{opacity:0.1}}
+    ]
+  }]
+});
+
+// Resize
+window.addEventListener('resize',function(){
+  [chart1,chart2,chart3,chart4,chart5,chart6,chart7,chart8,chart9,chart10].forEach(function(c){c.resize();});
+});
+</script>
+</body>
+</html>
