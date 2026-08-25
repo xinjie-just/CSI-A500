@@ -4,10 +4,10 @@ const XLSX = require("xlsx");
 
 // ====================== 配置项 ======================
 const CONFIG = {
-  startRow: 500,
-  endRow: 500,
+  startRow: 495,
+  endRow: 495,
   excelPath: "中证A500成分股行业分类_排序后.xlsx",
-  outputDir: "./output_md/通信服务",
+  outputDir: "./output_md/医药卫生",
 };
 
 // 初始化输出目录
@@ -39,7 +39,7 @@ function generateMd(stock) {
   return `# 【中证 \`A500\` 成分股解析】认识 ${formatValue(stock.证券简称)}
 
 > - <small>中证行业分类等基础数据来源：[中证指数](https://www.csindex.com.cn/)。</small>
-> - <small>其他信息来源是已公开披露的财报等，数据截止 2026-08-07。</small>
+> - <small>其他信息来源是已公开披露的财报等，数据截止 2026-08-21。</small>
 > - <small>市场有风险，投资需谨慎。本文仅作个股知识普及，仅供参考，不构成任何投资建议。</small>
 > - <small>本文从基础信息、股东与持仓、估值水平、财务核心、市场表现、行业与竞争力六大维度，梳理 40 余项核心指标，全面解析公司基本面与投资价值。</small>
 
@@ -72,11 +72,11 @@ function generateMd(stock) {
   - 十大股东合计持股占比：${formatPercent(stock.十大股东合计持股占比)}
   - 十大流通股东合计持股占比：${formatPercent(stock.十大流通股东合计持股占比)}
 - **机构持仓**：机构持仓占流通股比
+  - 2025年报：${formatPercent(stock.机构持仓占流通股比2026中报)}
   - 2025年报：${formatPercent(stock.机构持仓占流通股比2025年报)}
   - 2025中报：${formatPercent(stock.机构持仓占流通股比2025中报)}
   - 2024年报：${formatPercent(stock.机构持仓占流通股比2024年报)}
   - 2024中报：${formatPercent(stock.机构持仓占流通股比2024中报)}
-  - 2023年报：${formatPercent(stock.机构持仓占流通股比2023年报)}
 
 ## 三、估值水平：判断公司估值合理性
 
@@ -237,7 +237,7 @@ function generateMd(stock) {
 
 - **年化收益率** ：
 
-<small>截止 2026-08-07，若上市不足年限，标注“--”</small>
+<small>截止 2026-08-21，若上市不足年限，标注“--”</small>
 
   - 近1年：${formatPercent(stock.年化近1年)}
   - 近3年：${formatPercent(stock.年化近3年)}
@@ -285,11 +285,11 @@ async function run() {
         最终控制人: r.O,
         十大股东合计持股占比: r.P,
         十大流通股东合计持股占比: r.Q,
-        机构持仓占流通股比2025年报: r.R,
-        机构持仓占流通股比2025中报: r.S,
-        机构持仓占流通股比2024年报: r.T,
-        机构持仓占流通股比2024中报: r.U,
-        机构持仓占流通股比2023年报: r.V,
+        机构持仓占流通股比2026中报: r.R,
+        机构持仓占流通股比2025年报: r.S,
+        机构持仓占流通股比2025中报: r.T,
+        机构持仓占流通股比2024年报: r.U,
+        机构持仓占流通股比2024中报: r.V,
         总市值: r.W,
         流通市值: r.X,
         市盈率TTM: r.Y,
