@@ -4,8 +4,8 @@ const XLSX = require("xlsx");
 
 // ====================== 配置项 ======================
 const CONFIG = {
-  startRow: 495,
-  endRow: 495,
+  startRow: 498,
+  endRow: 498,
   excelPath: "中证A500成分股行业分类_排序后.xlsx",
   outputDir: "./output_md/医药卫生",
 };
@@ -72,11 +72,11 @@ function generateMd(stock) {
   - 十大股东合计持股占比：${formatPercent(stock.十大股东合计持股占比)}
   - 十大流通股东合计持股占比：${formatPercent(stock.十大流通股东合计持股占比)}
 - **机构持仓**：机构持仓占流通股比
-  - 2025年报：${formatPercent(stock.机构持仓占流通股比2026中报)}
   - 2025年报：${formatPercent(stock.机构持仓占流通股比2025年报)}
   - 2025中报：${formatPercent(stock.机构持仓占流通股比2025中报)}
   - 2024年报：${formatPercent(stock.机构持仓占流通股比2024年报)}
   - 2024中报：${formatPercent(stock.机构持仓占流通股比2024中报)}
+  - 2023年报：${formatPercent(stock.机构持仓占流通股比2023年报)}
 
 ## 三、估值水平：判断公司估值合理性
 
@@ -285,11 +285,11 @@ async function run() {
         最终控制人: r.O,
         十大股东合计持股占比: r.P,
         十大流通股东合计持股占比: r.Q,
-        机构持仓占流通股比2026中报: r.R,
-        机构持仓占流通股比2025年报: r.S,
-        机构持仓占流通股比2025中报: r.T,
-        机构持仓占流通股比2024年报: r.U,
-        机构持仓占流通股比2024中报: r.V,
+        机构持仓占流通股比2025年报: r.R,
+        机构持仓占流通股比2025中报: r.S,
+        机构持仓占流通股比2024年报: r.T,
+        机构持仓占流通股比2024中报: r.U,
+        机构持仓占流通股比2023年报: r.V,
         总市值: r.W,
         流通市值: r.X,
         市盈率TTM: r.Y,
