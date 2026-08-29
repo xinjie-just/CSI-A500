@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>创新药ETF重仓股财务评分排名报告</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#f5f6fa;color:#2c3e50;padding:24px}
+.wrap{max-width:1400px;margin:0 auto}
+header{background:linear-gradient(135deg,#1a5fb4 0%,#26a269 100%);color:#fff;border-radius:12px;padding:32px 40px;margin-bottom:24px}
+header h1{font-size:26px;margin-bottom:8px}
+header p{opacity:.9;font-size:14px}
+.card{background:#fff;border-radius:12px;padding:24px 28px;margin-bottom:24px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h2{font-size:18px;color:#1a5fb4;border-left:4px solid #1a5fb4;padding-left:10px;margin-bottom:16px}
+h3{font-size:15px;margin:18px 0 10px;color:#34495e}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:#eef2f7;color:#34495e;padding:8px 6px;border:1px solid #dde3ec;white-space:nowrap}
+td{padding:7px 6px;border:1px solid #e8ecf2;text-align:center}
+td.name{font-weight:600;text-align:left;white-space:nowrap}
+td.rank{font-weight:700;color:#b8860b}
+td.score{font-weight:800;font-size:14px;color:#1a5fb4}
+td.hi{color:#1e8449;font-weight:600}
+td.lo{color:#c0392b;font-weight:600}
+td.up{color:#c0392b}
+td.down{color:#1e8449}
+.note{display:block;font-size:10px;color:#e67e22}
+.chart{width:100%;height:420px}
+.chart2{width:100%;height:380px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.badge{display:inline-block;background:#eef6ff;color:#1a5fb4;border-radius:4px;padding:2px 8px;font-size:12px;margin-right:6px}
+.tag{display:inline-block;border-radius:4px;padding:2px 8px;font-size:12px;margin:2px 4px 2px 0}
+.t-red{background:#fdecea;color:#c0392b}
+.t-green{background:#e8f6ef;color:#1e8449}
+.t-amber{background:#fef5e7;color:#b9770e}
+.t-blue{background:#eef6ff;color:#1a5fb4}
+ol {padding-left: 22px}
+ol li{margin-bottom:8px;line-height:1.7;font-size:13.5px}
+p {line-height:1.8;font-size:13.5px;margin-bottom:10px}
+ul {padding-left: 22px}
+ul li {margin-bottom: 6px; line-height: 1.7; font-size: 13.5px}
+.disclaimer{background:#fff8e6;border-radius:8px;padding:14px 18px;font-size:12px;color:#8a6d3b;line-height:1.8}
+.meta{font-size:12px;color:#888;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<h1>创新药ETF重仓股 · 财务评分排名报告</h1>
+<p>覆盖11家公司：药明康德 / 恒瑞医药 / 康龙化成 / 科伦药业 / 荣昌生物 / 泽璟制药 / 艾力斯 / 复星医药 / 凯莱英 / 华东医药 / 长春高新</p>
+<p>数据区间：2021–2025年报 + 2026年中报 &nbsp;|&nbsp; 权重体系：ROE 20%、扣非增速 15%、净负债率 15%、自由现金流转化率 15%、资本开支/折旧摊销 15%、毛利率 5%、商誉占比 5%、估值 10%</p>
+</header>
+
+<div class="card">
+<h2>一、最终得分排名</h2>
+<table>
+<tr><th rowspan="2">排名</th><th rowspan="2">公司</th><th rowspan="2">代码</th><th rowspan="2">综合得分</th><th rowspan="2">基础分<br>(80%)</th><th rowspan="2">2026H1<br>动量分(20%)</th><th colspan="8">维度得分（0–100）</th></tr>
+<tr><th>ROE<br>20%</th><th>扣非增速<br>15%</th><th>净负债率<br>15%</th><th>自由现金流转化率<br>15%</th><th>资本开支/折旧摊销<br>15%</th><th>毛利率<br>5%</th><th>商誉占比<br>5%</th><th>估值<br>10%</th></tr>
+<tr><td class="rank">&#129351; 1</td><td class="name">药明康德</td><td class="code">603259</td><td class="score">68.0</td><td>78.3</td><td>26.8</td><td class="hi">100</td><td class="hi">100</td><td class="">68</td><td class="hi">74</td><td class="">58</td><td class="lo">13</td><td class="hi">95</td><td class="hi">78</td><td>1980.0%</td><td>33.9%</td><td>-32.6%</td><td>40.8%</td><td>3.35x</td><td>4077.5%</td><td>1.0%</td><td>22.0</td><td>4772亿</td></tr><tr><td class="rank">&#129352; 2</td><td class="name">恒瑞医药</td><td class="code">600276</td><td class="score">63.7</td><td>77.6</td><td>8.3</td><td class="hi">84</td><td class="hi">76</td><td class="hi">89</td><td class="hi">86</td><td class="">67</td><td class="hi">82</td><td class="hi">100</td><td class="">39</td><td>1296.6%</td><td>15.3%</td><td>-60.0%</td><td>77.6%</td><td>2.84x</td><td>8523.5%</td><td>0.0%</td><td>40.9</td><td>3160亿</td></tr><tr><td class="rank">&#129353; 3</td><td class="name">艾力斯</td><td class="code">688578</td><td class="score">62.5</td><td>72.3</td><td>23.5</td><td class="hi">95</td><td class="hi">100</td><td class="">53</td><td class="hi">80</td><td class="lo">0</td><td class="hi">100</td><td class="hi">100</td><td class="hi">84</td><td>1749.8%</td><td>33.9%<span class="note">扭亏为盈(最高档)</span></td><td>-13.0%</td><td>58.8%</td><td>6.38x</td><td>9677.2%</td><td>0.0%</td><td>19.3</td><td>518亿</td></tr><tr><td class="rank">4</td><td class="name">华东医药</td><td class="code">000963</td><td class="score">61.2</td><td>73.7</td><td>10.9</td><td class="hi">88</td><td class="hi">70</td><td class="">53</td><td class="hi">85</td><td class="hi">85</td><td class="lo">0</td><td class="">49</td><td class="hi">95</td><td>1462.6%</td><td>10.9%</td><td>-13.6%</td><td>76.5%</td><td>1.91x</td><td>3211.2%</td><td>11.2%</td><td>14.0</td><td>485亿</td></tr><tr><td class="rank">5</td><td class="name">科伦药业</td><td class="code">002422</td><td class="score">61.0</td><td>75.1</td><td>4.8</td><td class="hi">80</td><td class="hi">71</td><td class="">48</td><td class="hi">100</td><td class="hi">100</td><td class="">31</td><td class="hi">98</td><td class="">48</td><td>1091.8%</td><td>11.4%</td><td>-7.1%</td><td>125.2%</td><td>1.13x</td><td>5203.0%</td><td>0.4%</td><td>36.8</td><td>673亿</td></tr><tr><td class="rank">6</td><td class="name">荣昌生物</td><td class="code">688331</td><td class="score">52.9</td><td>41.1</td><td>100.0</td><td class="lo">20</td><td class="lo">29</td><td class="">54</td><td class="lo">0</td><td class="">39</td><td class="hi">76</td><td class="hi">100</td><td class="hi">100</td><td>-1553.6%</td><td>-21.3%</td><td>-14.9%</td><td>-204.0%</td><td>4.33x</td><td>8100.3%</td><td>0.0%</td><td>11.8</td><td>687亿</td></tr><tr><td class="rank">7</td><td class="name">凯莱英</td><td class="code">002821</td><td class="score">47.3</td><td>57.0</td><td>8.2</td><td class="hi">85</td><td class="">60</td><td class="">65</td><td class="">62</td><td class="">41</td><td class="lo">21</td><td class="hi">96</td><td class="lo">0</td><td>1309.0%</td><td>2.6%</td><td>-29.2%</td><td>1.5%</td><td>4.23x</td><td>4544.2%</td><td>0.8%</td><td>59.4</td><td>615亿</td></tr><tr><td class="rank">8</td><td class="name">泽璟制药-U</td><td class="code">688266</td><td class="score">45.5</td><td>37.5</td><td>77.5</td><td class="lo">0</td><td class="lo">0</td><td class="hi">100</td><td class="lo">0</td><td class="hi">83</td><td class="hi">94</td><td class="hi">100</td><td class="lo">4</td><td>-2434.8%</td><td>-43.6%<span class="note">2021-2025持续亏损(最低档)</span></td><td>-74.5%</td><td>--</td><td>2.03x</td><td>9279.5%</td><td>0.0%</td><td>57.6</td><td>317亿</td></tr><tr><td class="rank">9</td><td class="name">复星医药</td><td class="code">600196</td><td class="score">43.9</td><td>51.9</td><td>11.7</td><td class="hi">73</td><td class="">46</td><td class="lo">0</td><td class="">54</td><td class="hi">82</td><td class="lo">25</td><td class="lo">0</td><td class="hi">87</td><td>792.6%</td><td>-8.1%</td><td>55.9%</td><td>-27.0%</td><td>2.04x</td><td>4826.2%</td><td>22.0%</td><td>18.0</td><td>611亿</td></tr><tr><td class="rank">10</td><td class="name">康龙化成</td><td class="code">300759</td><td class="score">42.1</td><td>49.8</td><td>11.3</td><td class="hi">87</td><td class="">61</td><td class="lo">18</td><td class="">63</td><td class="">57</td><td class="lo">5</td><td class="lo">2</td><td class="lo">23</td><td>1396.0%</td><td>3.5%</td><td>32.9%</td><td>3.5%</td><td>3.39x</td><td>3550.3%</td><td>21.5%</td><td>48.4</td><td>829亿</td></tr><tr><td class="rank">11</td><td class="name">长春高新</td><td class="code">000661</td><td class="score">37.7</td><td>47.1</td><td>0.0</td><td class="hi">96</td><td class="lo">0</td><td class="">46</td><td class="">48</td><td class="">32</td><td class="hi">83</td><td class="hi">98</td><td class="lo">0</td><td>1789.2%</td><td>-43.6%</td><td>-4.0%</td><td>-44.9%</td><td>4.71x</td><td>8588.3%</td><td>0.3%</td><td>亏损</td><td>314亿</td></tr>
+</table>
+<p class="meta">评分方法：各维度在11家公司内做min-max归一化（0–100）后按权重加权；"2026H1动量分"由中报扣非增速（50%）、营收增速（25%）、年化ROE（25%）归一化合成，避免近期业绩剧变的公司被纯历史数据误判。估值为自算TTM市盈率（2025年报净利润－2025H1＋2026H1），亏损公司该维度记0分。2021年扣非为负、2025年转正的公司（艾力斯）扣非增速维度按"扭亏为盈"记最高档。</p>
+</div>
+
+<div class="card">
+<h2>二、近五年核心指标全景</h2>
+<div id="radar" class="chart"></div>
+<div class="grid">
+<div id="barScore" class="chart2"></div>
+<div id="barRoeGm" class="chart2"></div>
+</div>
+</div>
+
+<div class="card">
+<h2>三、2026年中期报告表现</h2>
+<table>
+<tr><th>排名</th><th>公司</th><th>营收(亿)</th><th>营收YoY</th><th>归母净利(亿)</th><th>扣非净利(亿)</th><th>扣非YoY</th><th>ROE(半年度)</th><th>自由现金流(亿)</th></tr>
+<tr><td>1</td><td class="name">药明康德</td><td>288.97478718360003</td><td class="up">38.9%</td><td>110.8017366142</td><td>105.7217731783</td><td class="up">8939.3%</td><td>1319.0%</td><td>67.3756327167</td></tr><tr><td>2</td><td class="name">恒瑞医药</td><td>154.5558372811</td><td class="down">-1.9%</td><td>44.654394281</td><td>37.295890287</td><td class="down">-1271.4%</td><td>804.0%</td><td>4.0949854948</td></tr><tr><td>3</td><td class="name">艾力斯</td><td>33.1978808289</td><td class="up">39.9%</td><td>15.407904936700001</td><td>13.6665540325</td><td class="up">5099.3%</td><td>1970.0%</td><td>14.253180814399999</td></tr><tr><td>4</td><td class="name">华东医药</td><td>220.66646185689999</td><td class="up">1.8%</td><td>18.6075726242</td><td>18.5754644075</td><td class="up">543.9%</td><td>731.0%</td><td>17.809225606400002</td></tr><tr><td>5</td><td class="name">科伦药业</td><td>88.38531817</td><td class="down">-2.7%</td><td>11.27768264</td><td>6.99366733</td><td class="down">-2903.3%</td><td>459.0%</td><td>16.66604677</td></tr><tr><td>6</td><td class="name">荣昌生物</td><td>58.53293736770001</td><td class="up">433.1%</td><td>46.622833563</td><td>43.383513469300006</td><td class="up">107377.8%</td><td>7838.0%</td><td>41.3999375319</td></tr><tr><td>7</td><td class="name">凯莱英</td><td>36.0683930251</td><td class="up">13.1%</td><td>5.20462195</td><td>5.2480256861</td><td class="down">-729.9%</td><td>291.0%</td><td>-0.32643961629999996</td></tr><tr><td>8</td><td class="name">泽璟制药-U</td><td>12.053795714300001</td><td class="up">220.9%</td><td>6.4001110413</td><td>6.1652138437</td><td class="up">70065.6%</td><td>4570.0%</td><td>7.590970968200001</td></tr><tr><td>9</td><td class="name">复星医药</td><td>204.41970386</td><td class="up">4.8%</td><td>17.2146771958</td><td>11.4416573505</td><td class="up">1908.6%</td><td>353.0%</td><td>-0.04907930980000019</td></tr><tr><td>10</td><td class="name">康龙化成</td><td>75.9542382151</td><td class="up">17.9%</td><td>7.5019414988</td><td>6.931338114</td><td class="up">887.1%</td><td>461.0%</td><td>-2.8367886823000004</td></tr><tr><td>11</td><td class="name">长春高新</td><td>55.42712027140001</td><td class="down">-16.1%</td><td>4.7532288361</td><td>4.9550587994</td><td class="down">-5201.9%</td><td>214.0%</td><td>10.2294478289</td></tr>
+</table>
+<p class="meta">A股惯例：红涨绿跌。ROE为半年度未年化值。自由现金流=经营现金流净额－资本开支（并购授权收入计入经营现金流，故荣昌生物、泽璟制药H1自由现金流显著为正）。</p>
+</div>
+
+<div class="card">
+<h2>四、分档点评</h2>
+
+<h3><span class="badge">第一梯队（综合分 &gt; 60）</span>药明康德 · 恒瑞医药 · 艾力斯 · 华东医药 · 科伦药业</h3>
+<p><b>药明康德（68.0分，第1）</b>：五年维度全面领先——扣非CAGR 33.9%、ROE均值19.8%、净现金32.6%、FCF转化率40.8%，2026H1营收+38.9%、扣非+89.4%，TTM PE仅22倍，是全场"高质量+高增长+低估值"组合最好的标的。主要风险是美国生物安全法案等地缘政策扰动。</p>
+<p><b>恒瑞医药（63.7分，第2）</b>：净负债率-60%（账上现金充裕）、毛利率85.2%、零商誉、FCF转化率77.6%，资产负债表质量全场最佳；扣非CAGR 15.3%稳健。40.9倍PE是主要代价——创新药龙头估值溢价，2026H1营收微降-1.9%需跟踪。</p>
+<p><b>艾力斯（62.5分，第3）</b>：伏美替尼放量驱动的业绩弹性之王——扣非从2021年亏损0.62亿到2025年20.2亿，2026H1扣非13.7亿同比+185%，毛利率96.8%、零有息负债、PE 19.3倍。短板是单一产品依赖和资本开支/折旧摊销6.38x偏高（产能扩张期）。</p>
+<p><b>华东医药（61.2分，第4）</b>：低估值稳健型——PE仅14倍，FCF转化率76.5%、资本开支强度1.91x（重资产扩张温和），五年扣非CAGR 10.9%平稳。毛利率32.1%是主要扣分项（医药商业+医美流通拉低），商誉占比11.2%需留意。</p>
+<p><b>科伦药业（61.0分，第5）</b>：FCF转化率125%全场第一、资本开支/折旧摊销1.13x最低（扩张接近尾声、进入收获期），2025年仿制药集采与输液业务承压（扣非15.97亿同比-45%），但2026H1自由现金流16.7亿充沛，36.8倍PE主要靠创新药管线（ADC）预期支撑。</p>
+
+<h3><span class="badge">第二梯队（45–60分）</span>荣昌生物 · 凯莱英</h3>
+<p><b>荣昌生物（52.9分，第6）</b>：典型的"困境反转+期权"标的。五年维度很难看（ROE均值-15.5%、FCF五年为负），但2026H1彻底反转：营收58.5亿（+433%，含泰它西普海外授权确认收入）、扣非43.4亿、自由现金流41.4亿，动量分满分。估值极低（TTM PE 11.8倍）。适合高风险偏好资金，需确认授权收入是一次性还是可持续。</p>
+<p><b>凯莱英（47.3分，第7）</b>：大订单退潮后的消化期——扣非从2022年32.3亿峰值回落至2025年10.4亿，但净负债率-29%、经营底盘仍在，59.4倍PE在大订单低基数上失真，2026H1扣非+11.7%已现企稳。等待多肽等新产能订单兑现。</p>
+
+<h3><span class="badge">第三梯队（&lt; 45分）</span>泽璟制药 · 复星医药 · 康龙化成 · 长春高新</h3>
+<p><b>泽璟制药（45.5分，第8）</b>：Biotech典型画像——2026H1首次扭亏（扣非6.2亿，含授权收入）、净现金充裕（净负债率-74.5%）、毛利率92.8%，但五年维度持续亏损（ROE -24.3%）、收入基数小，估值57.6倍不便宜。属高风险高弹性品种，仓位宜小。</p>
+<p><b>复星医药（43.9分，第9）</b>：净负债率55.9%全场最差（有息负债408亿）、商誉占比22%、FCF五年多为负，扣非CAGR -8.1%。18倍PE的"便宜"由高杠杆和资产处置支撑，报表质量是硬伤。</p>
+<p><b>康龙化成（42.1分，第10）</b>：净负债率32.9%（扩张并购积压）、商誉占比21.5%、FCF转化率仅3.5%、48.4倍PE偏高；营收CAGR 17.3%尚可，但盈利质量明显弱于同赛道龙头药明康德。</p>
+<p><b>长春高新（37.7分，第11）</b>：五年扣非CAGR -43.6%（生长激素集采+竞争恶化），2025年扣非仅3.8亿、TTM口径转亏，2026H1营收-16.1%、扣非-66.9%，动量分0。85.9%毛利率和零商誉难敌基本面持续下坠，规避。</p>
+</div>
+
+<div class="card">
+<h2>五、五年数据明细</h2>
+<div class="grid">
+<div id="kfChart" class="chart2"></div>
+<div id="fcfChart" class="chart2"></div>
+</div>
+<h3>扣非净利润（亿元，2021→2025）</h3>
+<table>
+<tr><th>公司</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026H1</th><th>营收CAGR</th></tr>
+<tr><td class="name">药明康德</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>105.7217731783</td><td>18.7%</td></tr><tr><td class="name">恒瑞医药</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>37.295890287</td><td>5.1%</td></tr><tr><td class="name">艾力斯</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>13.6665540325</td><td>76.9%</td></tr><tr><td class="name">华东医药</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>18.5754644075</td><td>6.0%</td></tr><tr><td class="name">科伦药业</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>6.99366733</td><td>1.7%</td></tr><tr><td class="name">荣昌生物</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>43.383513469300006</td><td>22.9%</td></tr><tr><td class="name">凯莱英</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>5.2480256861</td><td>9.5%</td></tr><tr><td class="name">泽璟制药-U</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>6.1652138437</td><td>43.6%</td></tr><tr><td class="name">复星医药</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>11.4416573505</td><td>1.7%</td></tr><tr><td class="name">康龙化成</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>6.931338114</td><td>17.3%</td></tr><tr><td class="name">长春高新</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>4.9550587994</td><td>3.0%</td></tr></table>
+
+<h3>自由现金流（亿元，=经营现金流－资本开支）</h3>
+<table>
+<tr><th>公司</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026H1</th><th>5年平均</th></tr>
+<tr><td class="name">药明康德</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>67.3756327167</td><td>52.5</td></tr><tr><td class="name">恒瑞医药</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>4.0949854948</td><td>43.4</td></tr><tr><td class="name">艾力斯</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>14.253180814399999</td><td>7.6</td></tr><tr><td class="name">华东医药</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>17.809225606400002</td><td>21.1</td></tr><tr><td class="name">科伦药业</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>16.66604677</td><td>23.0</td></tr><tr><td class="name">荣昌生物</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>41.3999375319</td><td>-12.5</td></tr><tr><td class="name">凯莱英</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>-0.32643961629999996</td><td>4.3</td></tr><tr><td class="name">泽璟制药-U</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>7.590970968200001</td><td>-3.1</td></tr><tr><td class="name">复星医药</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>-0.04907930980000019</td><td>-7.6</td></tr><tr><td class="name">康龙化成</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>-2.8367886823000004</td><td>0.3</td></tr><tr><td class="name">长春高新</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>10.2294478289</td><td>8.7</td></tr></table>
+</div>
+
+<div class="card">
+<h2>六、研究结论与操作建议</h2>
+<ol>
+<li><b>核心仓位（基本面+动量双优）</b>：<span class="tag t-red">药明康德</span>盈利质量、成长、估值三重占优，是本框架下分值明显领先的第一选择；<span class="tag t-red">艾力斯</span>业绩弹性最大且估值不贵，但需接受单品依赖风险。</li>
+<li><b>稳健配置（低杠杆高现金流）</b>：<span class="tag t-blue">恒瑞医药</span>（付溢价买确定性）、<span class="tag t-blue">华东医药</span>（低估值防御）、<span class="tag t-blue">科伦药业</span>（现金流收获期+ADC期权）。</li>
+<li><b>弹性仓位（高风险高赔率，小仓位）</b>：<span class="tag t-amber">荣昌生物</span>困境反转+超低估值，但H1业绩含大额一次性授权收入，买前必须拆分可持续部分；<span class="tag t-amber">泽璟制药</span>扭亏初期Biotech。</li>
+<li><b>建议回避</b>：<span class="tag t-green">长春高新</span>（基本面下行未止）、<span class="tag t-green">复星医药</span>（高杠杆+高商誉+负FCF）、<span class="tag t-green">康龙化成</span>（估值贵于质量）。</li>
+<li><b>组合思路</b>：若只买1只——药明康德；买3只——药明康德+艾力斯+华东医药（成长/弹性/防御各一）；买5只再加恒瑞医药与科伦药业。</li>
+</ol>
+<div class="disclaimer" style="margin-top:14px">
+<b>免责声明</b>：本报告基于公开财报数据（东方财富F10、腾讯行情）与既定权重模型自动计算，仅供研究参考，不构成投资建议。归一化评分对极值敏感，单一维度异常（如授权收入导致的利润跳变）可能扭曲跨公司可比性。股市有风险，投资决策请结合自身风险承受能力并咨询持牌机构。
+</div>
+</div>
+
+</div>
+
+<script>
+var names = ["药明康德", "恒瑞医药", "艾力斯", "华东医药", "科伦药业", "荣昌生物", "凯莱英", "泽璟制药-U", "复星医药", "康龙化成", "长春高新"];
+var scoresData = [68.0, 63.7, 62.5, 61.2, 61.0, 52.9, 47.3, 45.5, 43.9, 42.1, 37.7];
+var baseData = [78.3, 77.6, 72.3, 73.7, 75.1, 41.1, 57.0, 37.5, 51.9, 49.8, 47.1];
+var momentumData = [26.8, 8.3, 23.5, 10.9, 4.8, 100.0, 8.2, 77.5, 11.7, 11.3, 0.0];
+var roeVals = [19.8, 13.0, 17.5, 14.6, 10.9, -15.5, 13.1, -24.3, 7.9, 14.0, 17.9];
+var gmVals = [40.8, 85.2, 96.8, 32.1, 52.0, 81.0, 45.4, 92.8, 48.3, 35.5, 85.9];
+var kf2021 = [null, null, null, null, null, null, null, null, null, null, null];
+var kf2025 = [null, null, null, null, null, null, null, null, null, null, null];
+var fcfSeries = [[null, null, null, null, null], [null, null, null, null, null], [null, null, null, null, null], [null, null, null, null, null], [null, null, null, null, null], [null, null, null, null, null], [null, null, null, null, null], [null, null, null, null, null], [null, null, null, null, null], [null, null, null, null, null], [null, null, null, null, null]];
+var convVals = [40.8, 77.6, 58.8, 76.5, 125.2, -204.0, 1.5, null, -27.0, 3.5, -44.9];
+
+var top5 = names.slice(0,5);
+var dimNames = ["ROE", "扣非增速", "净负债率", "自由现金流转化率", "资本开支/折旧摊销", "毛利率", "商誉占比", "估值"];
+
+// 雷达图（前5名）
+var radar = echarts.init(document.getElementById('radar'));
+radar.setOption({
+    title:{text:'前五名公司八维度雷达图',left:'center',textStyle:{fontSize:15}},
+    tooltip:{},
+    legend:{bottom:0,data:top5},
+    radar:{indicator:[{name:'ROE',max:100},{name:'扣非增速',max:100},{name:'净负债率',max:100},{name:'FCF转化',max:100},{name:'资本开支/DA',max:100},{name:'毛利率',max:100},{name:'商誉占比',max:100},{name:'估值',max:100}],radius:'62%'},
+    series:[{type:'radar',data:[{"name": "药明康德", "value": [100.0, 100.0, 67.9, 74.3, 57.6, 13.4, 95.3, 78.5]}, {"name": "恒瑞医药", "value": [84.5, 76.0, 88.9, 85.5, 67.4, 82.2, 100.0, 38.9]}, {"name": "艾力斯", "value": [94.8, 100.0, 52.8, 79.8, 0.0, 100.0, 100.0, 84.2]}, {"name": "华东医药", "value": [88.3, 70.3, 53.3, 85.2, 85.0, 0.0, 49.2, 95.3]}, {"name": "科伦药业", "value": [79.9, 70.9, 48.3, 100.0, 100.0, 30.8, 98.2, 47.6]}]}]
+});
+
+// 综合得分柱状图
+var barScore = echarts.init(document.getElementById('barScore'));
+barScore.setOption({
+    title:{text:'综合得分构成（基础80% + 动量20%）',left:'center',textStyle:{fontSize:14}},
+    tooltip:{trigger:'axis'},
+    legend:{bottom:0},
+    grid:{left:50,right:20,bottom:50,top:50},
+    xAxis:{type:'category',data:names,axisLabel:{rotate:38,fontSize:11}},
+    yAxis:{type:'value',max:100},
+    series:[
+        {name:'基础分(80%)',type:'bar',stack:'t',data:baseData.map(v=>(v*0.8).toFixed(1)),itemStyle:{color:'#1a5fb4'}},
+        {name:'动量分(20%)',type:'bar',stack:'t',data:momentumData.map(v=>(v*0.2).toFixed(1)),itemStyle:{color:'#26a269'}}
+    ]
+});
+
+// ROE与毛利率
+var barRoeGm = echarts.init(document.getElementById('barRoeGm'));
+barRoeGm.setOption({
+    title:{text:'五年平均ROE vs 毛利率（%）',left:'center',textStyle:{fontSize:14}},
+    tooltip:{trigger:'axis'},
+    legend:{bottom:0},
+    grid:{left:50,right:20,bottom:50,top:50},
+    xAxis:{type:'category',data:names,axisLabel:{rotate:38,fontSize:11}},
+    yAxis:{type:'value'},
+    series:[
+        {name:'ROE均值',type:'bar',data:roeVals,itemStyle:{color:'#c0392b'}},
+        {name:'毛利率均值',type:'bar',data:gmVals,itemStyle:{color:'#7fb3d5'}}
+    ]
+});
+
+// 扣非净利润 2021 vs 2025
+var kfChart = echarts.init(document.getElementById('kfChart'));
+kfChart.setOption({
+    title:{text:'扣非净利润：2021 vs 2025 vs 2026H1（亿元）',left:'center',textStyle:{fontSize:14}},
+    tooltip:{trigger:'axis'},
+    legend:{bottom:0},
+    grid:{left:50,right:20,bottom:50,top:50},
+    xAxis:{type:'category',data:names,axisLabel:{rotate:38,fontSize:11}},
+    yAxis:{type:'value'},
+    series:[
+        {name:'2021',type:'bar',data:kf2021,itemStyle:{color:'#aab7c4'}},
+        {name:'2025',type:'bar',data:kf2025,itemStyle:{color:'#1a5fb4'}},
+        {name:'2026H1',type:'bar',data:[105.7217731783, 37.295890287, 13.6665540325, 18.5754644075, 6.99366733, 43.383513469300006, 5.2480256861, 6.1652138437, 11.4416573505, 6.931338114, 4.9550587994],itemStyle:{color:'#e67e22'}}
+    ]
+});
+
+// FCF
+var fcfChart = echarts.init(document.getElementById('fcfChart'));
+fcfChart.setOption({
+    title:{text:'自由现金流年度序列（亿元）',left:'center',textStyle:{fontSize:14}},
+    tooltip:{trigger:'axis'},
+    legend:{bottom:0,data:['2021','2022','2023','2024','2025']},
+    grid:{left:50,right:20,bottom:50,top:50},
+    xAxis:{type:'category',data:names,axisLabel:{rotate:38,fontSize:11}},
+    yAxis:{type:'value'},
+    series:[
+        {name:'2021',type:'bar',stack:'f',data:fcfSeries.map(d=>d[0]),itemStyle:{color:'#d98880'}},
+        {name:'2022',type:'bar',stack:'f2',data:fcfSeries.map(d=>d[1]),itemStyle:{color:'#f1948a'}},
+        {name:'2023',type:'bar',stack:'f3',data:fcfSeries.map(d=>d[2]),itemStyle:{color:'#c39bd3'}},
+        {name:'2024',type:'bar',stack:'f4',data:fcfSeries.map(d=>d[3]),itemStyle:{color:'#7fb3d5'}},
+        {name:'2025',type:'bar',stack:'f5',data:fcfSeries.map(d=>d[4]),itemStyle:{color:'#1a5fb4'}}
+    ]
+});
+
+window.addEventListener('resize',function(){
+    [radar,barScore,barRoeGm,kfChart,fcfChart].forEach(c=>c.resize());
+});
+</script>
+</body>
+</html>
